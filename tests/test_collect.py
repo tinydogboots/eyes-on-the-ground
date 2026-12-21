@@ -28,6 +28,13 @@ class OwnPages(unittest.TestCase):
     def test_file_sizes_and_repeats(self):
         page = "".join(f"<li>RFP 27-93 2050 Community Comprehensive Plan Request{x}</li><li>Due: February 2, 2027</li>" for x in (" , 96KB pdf", " for Proposals Full Solicitation , 793KB pdf"))
         self.assertEqual(self.read(page), [("RFP 27-93 2050 Community Comprehensive Plan Request", "2027-02-02")])
+    def test_end_date_belongs_to_its_own_notice(self):
+        page = "<h4>27-095 - Design Services for White Street Elementary School</h4><p>End date: Wednesday January 13, 2027 at 2 p.m.</p><h4>27-094 - New Pizza Line</h4><p>End date: Wednesday February 10, 2027 at 2 p.m.</p>"
+        self.assertEqual(self.read(page), [("27-095 - Design Services for White Street Elementary School", "2027-01-13")])
+    def test_other_kinds_of_design(self):
+        for t in ("Website Design Services for the Housing Authority", "Design Services for School HVAC Replacement", "Graphic Design Services for the Library"): self.assertEqual(c.disciplines(t), [], t)
+        self.assertIn("Landscape & urban", c.disciplines("Park Master Plan Design Services"))
+        for t in ("Designer Services for Town Hall", "Fire Station Design Services", "Architectural Design Services for Elevator Lobby"): self.assertIn("Architecture", c.disciplines(t), t)
     def test_not_opportunities(self):
         self.assertEqual(self.read('<a href="b">Architectural Review Board</a> Meeting January 8, 2027'), [])
         self.assertEqual(self.read('<a href="a.pdf">RFQ Library Architect</a> Due: January 8, 2025'), [])

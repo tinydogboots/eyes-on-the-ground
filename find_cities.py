@@ -30,8 +30,12 @@ BEST = re.compile(r"\bbids?\b|\brfps?\b|\brfqs?\b|request for|solicitation", re.
 LINK = re.compile(r"<a\b[^>]*?href\s*=\s*[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
 tls = ssl.create_default_context()
 
+class Follow308(ur.HTTPRedirectHandler):      # Python before 3.11 stops at a 308 redirect
+    def http_error_308(self, req, fp, code, msg, headers): return self.http_error_301(req, fp, 301, msg, headers)
+ur.install_opener(ur.build_opener(Follow308, ur.HTTPSHandler(context=tls)))
+
 def get(url, timeout=9, cap=1_500_000):
-    with ur.urlopen(ur.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*"}), timeout=timeout, context=tls) as r:
+    with ur.urlopen(ur.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*"}), timeout=timeout) as r:
         if "html" not in r.headers.get("Content-Type", "html") and "text" not in r.headers.get("Content-Type", ""): return r.geturl(), ""
         return r.geturl(), r.read(cap).decode("utf-8", "replace")
 
@@ -116,6 +120,10 @@ def register():
         if not state or not host or host in seen or (plain(e["name"]), state) in have or re.search(r"facebook|wikipedia|google|census", host): continue
         seen.add(host)
         rows.append({"Domain name": host, "Organization name": e["name"], "State": state, "Domain type": "City"})
+    for line in (OUT.parent / "us_sites.txt").read_text().splitlines():       # added by hand
+        if "|" not in line or line.startswith("#"): continue
+        host, where = line.split("|")
+        if host not in seen: seen.add(host); rows.append({"Domain name": host, "Organization name": where[:-4], "State": where[-2:], "Domain type": "City"})
     return rows
 
 def hash_of(s): return zlib.crc32(s.encode())

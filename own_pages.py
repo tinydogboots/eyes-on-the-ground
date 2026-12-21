@@ -27,8 +27,9 @@ def due_date(s, today):
     """A coming date, best when it follows a word such as 'due'. None when only past or no dates appear."""
     found = [(i, d) for i, d in dates(s) if today <= d <= today + dt.timedelta(270)
              and not re.search(r"(post|issue|publish|updat|start|pre-?bid|pre-?propos|conference|meeting|question)[^.;\d]{0,25}$", s[max(0, i - 40):i], re.I)]
-    near = [d for i, d in found if re.search(r"due|clos|deadline|open(ing|s)?|until|by|submi|before|receiv|extended", s[max(0, i - 45):i], re.I)]
-    return near[0] if near else max((d for _, d in found if d > today), default=None)     # a lone "today" is usually just the page's clock
+    near = [d for i, d in found if re.search(r"due|clos|deadline|open(ing|s)?|until|by|submi|before|receiv|extended|\bend(s|ing)?\b", s[max(0, i - 45):i], re.I)]
+    found = [(i, d) for i, d in found if d > today]
+    return near[0] if near else max((d for i, d in found if i < found[0][0] + 120), default=None)     # a lone "today" is usually just the page's clock
 
 def read(url, page, fits, today):
     """Yield (link, title, deadline, context) for design work that is still open."""

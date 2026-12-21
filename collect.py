@@ -17,6 +17,11 @@ NOW = dt.datetime.now(dt.timezone.utc)
 TODAY = NOW.date()
 UA = "Mozilla/5.0 (compatible; design-opportunity-index/0.1)"
 
+
+class Follow308(urllib.request.HTTPRedirectHandler):      # Python before 3.11 stops at a 308 redirect
+    def http_error_308(self, req, fp, code, msg, headers): return self.http_error_301(req, fp, 301, msg, headers)
+urllib.request.install_opener(urllib.request.build_opener(Follow308))
+
 # ---------- helpers ----------
 def fetch(url, params=None, body=None, tries=3, timeout=40):
     if params:
@@ -78,9 +83,10 @@ def prose_deadline(s):
     return None
 
 # ---------- is it design work? ----------
-NOT_DESIGN = re.compile(r"(naval|space|warfighter|training infrastructure|digital|solutions?|software|enterprise|data|cloud|systems?|security|IT|network|technical|technology|information|business|logistics|platform|application) architect\w*|landfill|design[- ]build (of|for)?.{0,20}(sewer|pipeline)", re.I)
+NOT_DESIGN = re.compile(r"(graphic|web|website|instructional|curriculum|learning|benefits?) design|(naval|space|warfighter|training infrastructure|digital|solutions?|software|enterprise|data|cloud|systems?|security|IT|network|technical|technology|information|business|logistics|platform|application) architect\w*|landfill|design[- ]build (of|for)?.{0,20}(sewer|pipeline)", re.I)
+PLACE = r"(building|facilit(y|ies)|schools?|library|(city|town|village) hall|(fire|police) station|(community|senior|recreation|civic|visitor) cent(er|re)|museum|hospital|courthouse|housing|gymnasium|headquarters|academy)"
 TITLE = {
-    "Architecture": r"\barchitect(s|ural|ure)?\b|\bA ?[/&] ?E\b|building design|design[- ]build|feasibility stud(y|ies).{0,40}(building|facility|centre|center|museum|library|school)|(building|facility|museum|library|school|housing|hospital).{0,40}(design services|feasibility study|master ?plan)|(schematic|concept) design",
+    "Architecture": r"\barchitect(s|ural|ure)?\b|\bA ?[/&] ?E\b|building design|design[- ]build|feasibility stud(y|ies).{0,40}(building|facility|centre|center|museum|library|school)|(building|facility|museum|library|school|housing|hospital).{0,40}(design services|feasibility study|master ?plan)|(schematic|concept) design|\bdesigner services|\bdesign (and engineering )?(services|consultant|team)\b.{0,60}\b" + PLACE + r"\b|\b" + PLACE + r"\b.{0,60}\bdesign(er)? services",
     "Interiors": r"interior (design|architect|fit)|space planning|\bFF&E\b|workplace design",
     "Landscape & urban": r"landscape (architect|design)|urban design|master ?plan|streetscape|public realm|(park|plaza|playground|waterfront).{0,30}design|comprehensive plan|urban planning|town planning",
     "Signage & exhibits": r"wayfinding|way-finding|signage|environmental graphic|exhibit(ion)?s? design|exhibition stand|exhibition RFP|interpretive (design|plan)",
@@ -102,7 +108,7 @@ BUILD = re.compile(r"design[- ]build(ing)?( \(DB\))?", re.I)
 PLANT = re.compile(r"chiller|HVAC|DDC|boiler|fire alarm|capacitor|ferry|vessel|water (project|main)|sewer|pipeline|MRI|substation|runway|paving|bridge|elevator|storm ?(water|drain)|wastewater|drainage|traffic signal|state r(ou)?te|route \d|connector|highway|roadway|utility", re.I)
 
 def disciplines(title, body="", cpvs=()):
-    if PLANT.search(title): title = BUILD.sub(" ", re.sub(r"master ?plan\w*", " ", title, flags=re.I))     # pipes, roads and plant are not building design
+    if PLANT.search(title): title = BUILD.sub(" ", re.sub(r"master ?plan\w*|(?<!architectural )design(er)? services", " ", title, flags=re.I))     # pipes, roads and plant are not building design
     title, body = NOT_DESIGN.sub(" ", title), NOT_DESIGN.sub(" ", body)
     if re.search(r"\bdigital (transformation|strategy|service)|\bportal\b", title, re.I): return []
     found = [d for d, r in TITLE.items() if r.search(title)] or [d for d, r in BODY.items() if r.search(body)]

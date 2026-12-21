@@ -417,7 +417,7 @@ sheridanmt.gov,Town of Sheridan,MT,City,no bids page found,
 swaincountync.gov,Swain County Government,NC,County,no bids page found,
 townofgalena.com,Galena,MD,City,no bids page found,
 bacacountyco.gov,Baca County,CO,County,no bids page found,
-lexingtonky.gov,Lexington-Fayette Urban County Government,KY,City,own page,https://www.lexingtonky.gov/government/departments-programs/finance/procurement
+lexingtonky.gov,Lexington,KY,City,own page,https://www.lexingtonky.gov/government/departments-programs/finance/procurement
 spenceriowacity.com,Spencer,IA,City,no bids page found,
 main.nc.us,Rhodhiss,NC,City,no bids page found,
 city.roseau.mn.us,Roseau,MN,City,no bids page found,
@@ -498,7 +498,7 @@ elmhursttownship.org,Elmhurst Township,PA,City,no bids page found,
 mattapoisett.gov,Town of Mattapoisett,MA,City,civicplus,https://www.mattapoisett.gov/Bids.aspx
 manchestermd.gov,Town of Manchester,MD,City,no bids page found,
 townofbigbend.gov,Town of Big Bend,WI,City,no bids page found,
-brla.gov,City of Baton Rouge / Parish of East Baton Rouge,LA,City,civicplus,https://www.brla.gov/Bids.aspx
+brla.gov,Baton Rouge,LA,City,civicplus,https://www.brla.gov/Bids.aspx
 chamberscountytx.gov,Chambers County,TX,County,civicplus,https://www.chamberscountytx.gov/Bids.aspx
 cityofprescottark.gov,City Of Prescott,AR,City,no bids page found,
 hornellsville.gov,Town of Hornellsville,NY,City,no bids page found,
@@ -937,7 +937,7 @@ hollyridgenc.gov,Town of Holly Ridge,NC,City,no bids page found,
 cityofhorseshoebendar.gov,City of Horseshoe Bend,AR,City,no bids page found,
 audubonnj.com,Audubon,NJ,City,blocked,
 southwickma.gov,"Town of Southwick, Massachusetts",MA,City,civicplus,https://www.southwickma.gov/Bids.aspx
-okc.gov,City Of Oklahoma City,OK,City,blocked,
+okc.gov,Oklahoma City,OK,City,blocked,
 whatcomcounty.gov,Whatcom County,WA,County,blocked,
 onondaga.gov,Onondaga County,NY,County,unreachable,
 thevillages.com,The Villages,FL,City,no bids page found,
@@ -1743,7 +1743,7 @@ parksideborough.com,Parkside,PA,City,no bids page found,
 kalamotownship-mi.gov,Kalamo Township,MI,City,no bids page found,
 universalcitytexas.gov,City of Universal City,TX,City,civicplus,https://www.universalcitytexas.gov/Bids.aspx
 hydeparkny.gov,Town of Hyde Park,NY,City,civicplus,https://www.hydeparkny.gov/Bids.aspx
-newhavenct.gov,City of New Haven Connecticut,CT,City,blocked,
+newhavenct.gov,New Haven,CT,City,blocked,
 durangoco.gov,City of Durango,CO,City,no bids page found,
 cumberlandsheriffnc.gov,Cumberland County Sheriff's Office,NC,County,no bids page found,
 thevillageofalger.gov,Alger,OH,City,no bids page found,
@@ -1898,7 +1898,7 @@ camilluspolice.gov,Camillus Police Department,NY,City,no bids page found,
 ridgelandms.org,Ridgeland,MS,City,own page,https://www.ridgelandms.org/2026-2027-term-bid/
 philipsburgmt.com,Philipsburg,MT,City,no bids page found,
 margate-nj.com,Margate City,NJ,City,no bids page found,
-capecoral.gov,City of Cape Coral IT Department,FL,City,opengov,https://procurement.opengov.com/portal/capecoralfl
+capecoral.gov,Cape Coral,FL,City,opengov,https://procurement.opengov.com/portal/capecoralfl
 bedfordcountyva.gov,Bedford County Government,VA,County,blocked,
 amherstma.gov,Town of Amherst,MA,City,civicplus,https://www.amherstma.gov/Bids.aspx
 clewistonpd.gov,Clewiston Police Department,FL,City,unreachable,
@@ -2485,7 +2485,7 @@ rivcoda.gov,Riverside District Attorney's Office,CA,County,unreachable,
 centreisland.gov,Inc. Village of Centre Island,NY,City,unreachable,
 shawneehillsoh.gov,Village of Shawnee Hills,OH,City,unreachable,
 piercecountyga.gov,"Pierce County, Georgia",GA,County,vendorregistry,https://vendorregistry.com/vendor
-oglesbyil.gov,City of Oglesby,IL,City,unreachable,
+oglesbyil.gov,City of Oglesby,IL,City,no bids page found,
 islelamotte.gov,Isle La Motte Town Office,VT,City,no bids page found,
 hazeltonmifire.gov,Hazelton Township Fire Department,MI,City,no bids page found,
 stlfc.gov,St. Louis Fusion Center,MO,County,no bids page found,
@@ -2505,7 +2505,7 @@ valleytownship.org,Valley Township,PA,City,blocked,
 medinacountyveteransoh.gov,Medina County Veterans Service Office,OH,County,no bids page found,
 townofnilesny.gov,Town of Niles,NY,City,no bids page found,
 shoholatwp.org,Shohola Township,PA,City,no bids page found,
-hartfordct.gov,Metro Hartford Innovation Services,CT,City,blocked,
+hartfordct.gov,Hartford,CT,City,blocked,
 omro-wi.gov,City of Omro,WI,City,no bids page found,
 charlesmixcounty.gov,Charles Mix County,SD,County,no bids page found,
 cityoflavacaar.gov,City of Lavaca,AR,City,no bids page found,
@@ -2590,7 +2590,7 @@ hainesil.gov,Haines Township,IL,City,no bids page found,
 deptford-nj.org,Deptford Township,NJ,City,own page,https://www.deptford-nj.org/bids-RFPs
 wallacecountysheriff.gov,Wallace County Sheriff,KS,County,unreachable,
 ci.florence.or.us,Florence,OR,City,civicplus,https://www.ci.florence.or.us/Bids.aspx
-villageofislandpark.gov,Village of Island Park,NY,City,unreachable,
+villageofislandpark.gov,Village of Island Park,NY,City,own page,https://villageofislandpark.gov/bid-documents/
 unionmissouri.gov,City of Union,MO,City,own page,https://www.unionmissouri.gov/government/government/bids.php
 mccameycity.gov,City of McCamey,TX,City,no bids page found,
 muskegoncounty.gov,County of Muskegon,MI,County,unreachable,
@@ -2805,7 +2805,7 @@ chancefordtwp.com,Chanceford Township,PA,City,no bids page found,
 lakebluff.org,Lake Bluff,IL,City,no bids page found,
 paulsvalley.com,Pauls Valley,OK,City,beaconbid,"https://www.beaconbid.com/solicitations/city-of-pauls-valley/open"","
 villageofmilladore.com,Milladore,WI,City,unreachable,
-raleighnc.gov,City of Raleigh NC,NC,City,blocked,
+raleighnc.gov,Raleigh,NC,City,blocked,
 fortmadison.com,Fort Madison,IA,City,no bids page found,
 rolesvillenc.gov,Town of Rolesville,NC,City,own page,https://www.rolesvillenc.gov/finance/bid-opportunities
 cityofthompsonnd.com,Thompson,ND,City,no bids page found,
@@ -2921,7 +2921,7 @@ stcharlesparish.gov,St. Charles Parish,LA,City,blocked,
 buchananga.gov,City of Buchanan,GA,City,no bids page found,
 visitbigskymt.com,Big Sky,MT,City,no bids page found,
 wilsonborough.org,Wilson,PA,City,own page,https://www.wilsonborough.org/home/rfp-request-for-proposal/
-augustaga.gov,City of Augusta,GA,City,no bids page found,
+augustaga.gov,Augusta,GA,City,no bids page found,
 botetourtva.gov,Botetourt County,VA,County,bonfire,https://botetourtva.bonfirehub.com/portal/?tab=openOpportunities
 wardnd.gov,Ward County,ND,County,unreachable,
 millerstownpa.com,Millerstown,PA,City,no bids page found,
@@ -3116,7 +3116,7 @@ university-park-il.com,University Park,IL,City,own page,https://www.university-p
 woodsonillinois.net,Woodson,IL,City,blocked,
 townoflittlewolfwi.gov,Town of Little Wolf,WI,City,no bids page found,
 greenmountainfalls.org,Green Mountain Falls,CO,City,unreachable,
-columbusga.gov,Columbus Consolidated Government,GA,City,demandstar,https://network.demandstar.com/
+columbusga.gov,Columbus,GA,City,demandstar,https://network.demandstar.com/
 portedwardswi.gov,Village of Port Edwards,WI,City,unreachable,
 tunkboro.gov,Tunkhannock Borough,PA,City,no bids page found,
 elizabethcitync.gov,City of Elizabeth City,NC,City,own page,https://elizabethcitync.gov/index.asp?SEC=1196CBC4-83CC-4303-A820-CE52432F8805
@@ -3917,7 +3917,7 @@ camdentn.gov,City Of Camden,TN,City,no bids page found,
 westonma.gov,"Town of Weston, MA",MA,City,no bids page found,
 sbcountyatc.gov,San Bernardino County Auditor-Controller/Treasurer/Tax Collector,CA,County,no bids page found,
 benewahcountyid.gov,Benewah County,ID,County,no bids page found,
-jacksoncountyco.gov,Jackson County,CO,County,unreachable,
+jacksoncountyco.gov,Jackson County,CO,County,own page,https://jacksoncounty.colorado.gov/bids-and-proposals
 councilgrove.com,Council Grove,KS,City,blocked,
 windhamcountyvt.gov,Windham County Sheriff's Office,VT,County,no bids page found,
 wstx.us,White Settlement,TX,City,civicplus,https://www.wstx.us/Bids.aspx
@@ -4318,7 +4318,7 @@ masoncountymi.gov,County of Mason,MI,County,questcdn,https://qcpi.questcdn.com/c
 marcusiowa.com,Marcus,IA,City,blocked,
 pottsvillear.gov,City of Pottsville,AR,City,no bids page found,
 fredericktownmo.org,Fredericktown,MO,City,no bids page found,
-home.army.mil,Fort Rucker,AL,City,unreachable,
+home.army.mil,Fort Rucker,AL,City,no bids page found,
 mcleancountyil.gov,McLean County,IL,County,own page,https://www.mcleancountyil.gov/103/Open-Bids-RFPs
 henderson.nc.gov,Henderson,NC,City,own page,https://www.henderson.nc.gov/request_for_proposals/index.php
 wyomingco.net,Wyoming,NY,City,civicplus,http://www.wyomingcountyny.gov/Bids.aspx
@@ -4377,7 +4377,7 @@ vbtmidda.gov,Van Buren Township Downtown Development Authority,MI,City,unreachab
 richlandwa.gov,City of Richland,WA,City,blocked,
 villageofsouthpoint.gov,Village of South Point,OH,City,unreachable,
 renoks.gov,"Reno County, KS",KS,County,blocked,
-lynnma.gov,City of Lynn Ma.,MA,City,own page,https://www.lynnma.gov/city_government/american_rescue_plan_act/closed_bids
+lynnma.gov,Lynn,MA,City,own page,https://www.lynnma.gov/city_government/american_rescue_plan_act/closed_bids
 eddingtonmaine.gov,Town of Eddington,ME,City,blocked,
 cityofamador.gov,City of Amador,CA,City,no bids page found,
 knoxvilletn.gov,City of Knoxville,TN,City,blocked,
@@ -4581,7 +4581,7 @@ weststockbridge-ma.gov,Town of West Stockbridge,MA,City,no bids page found,
 panguitchutah.gov,Panguitch City,UT,City,no bids page found,
 cityofgreencastle.com,Greencastle,IN,City,civicplus,https://www.cityofgreencastle.com/Bids.aspx
 prospectparkboro.com,Prospect Park,PA,City,blocked,
-georgetowntexas.gov,City of Georgetown Texas,TX,City,ionwave,https://gtowntx.ionwave.net/SourcingEvents.aspx?SourceType=1
+georgetowntexas.gov,Georgetown,TX,City,ionwave,https://gtowntx.ionwave.net/SourcingEvents.aspx?SourceType=1
 bolivar.mo.us,Bolivar,MO,City,blocked,
 wisecountytx.gov,Wise County,TX,County,civicplus,https://www.wisecountytx.gov/Bids.aspx
 columbiatwpmi.gov,Columbia Township,MI,City,no bids page found,
@@ -4592,7 +4592,7 @@ thefairgroundsnashville.gov,Metropolitan Government of Nashville and Davidson Co
 bethelparkpapolice.gov,Bethel Park Police Department,PA,City,unreachable,
 chesterfield.in.gov,Chesterfield,IN,City,no bids page found,
 eastrutherfordnj.net,East Rutherford,NJ,City,civicplus,https://www.eastrutherfordnj.net/Bids.aspx
-sandiego.gov,The City of San Diego,CA,City,planetbids,https://vendors.planetbids.com/portal/17950/bo/bo-search
+sandiego.gov,San Diego,CA,City,planetbids,https://vendors.planetbids.com/portal/17950/bo/bo-search
 prairiegrove.org,Prairie Grove,IL,City,own page,https://prairiegrove.org/2026/05/27/village-of-prairie-grove-request-for-qualifications-rfq-barreville-road-stp-project/
 bellefonte.ky.gov,Bellefonte,KY,City,unreachable,
 ci.gilroy.ca.us,Gilroy,CA,City,unreachable,
@@ -4783,7 +4783,7 @@ candortownshipmn.gov,Candor Township,MN,City,blocked,
 bellwi.gov,Town of Bell,WI,City,no bids page found,
 portgibsonms.org,Port Gibson,MS,City,unreachable,
 clerkpbc.gov,"Clerk of the Circuit Court & Comptroller, Palm Beach County",FL,County,unreachable,
-indy.gov,City of Indianapolis - Marion County,IN,City,no bids page found,
+indy.gov,Indianapolis,IN,City,no bids page found,
 cityofnewhopetn.gov,New Hope Police Department,TN,City,no bids page found,
 wesleyville.gov,Wesleyville Borough,PA,City,no bids page found,
 allenhurstnj.org,Allenhurst,NJ,City,own page,https://www.allenhurstnj.org/306/BidsRFPs
@@ -4865,7 +4865,7 @@ townofpleasantview.com,Pleasant View,TN,City,no bids page found,
 townoferinwi.gov,Town of Erin,WI,City,no bids page found,
 kooskia.com,Kooskia,ID,City,no bids page found,
 villageofnewhaven-mi.gov,Village of New Haven,MI,City,unreachable,
-cornishnh.net,Cornish,NH,City,unreachable,
+cornishnh.net,Cornish,NH,City,no bids page found,
 spotsylvaniacounty-va.gov,County of Spotsylvania,VA,County,unreachable,
 ci.kearney.mo.us,Kearney,MO,City,unreachable,
 elmwoodparknj.us,Elmwood Park,NJ,City,no bids page found,
@@ -4985,7 +4985,7 @@ newdurhamnh.gov,Town of New Durham,NH,City,no bids page found,
 irany.gov,Town of Ira,NY,City,unreachable,
 athertonca.gov,Town of Atherton,CA,City,no bids page found,
 portwashingtonnorth.gov,Village of Port Washington North,NY,City,no bids page found,
-midlandtexas.gov,City of Midland Texas,TX,City,bonfire,https://midlandtexas.bonfirehub.com
+midlandtexas.gov,Midland,TX,City,bonfire,https://midlandtexas.bonfirehub.com
 lakecitysc.gov,City of Lake City,SC,City,civicplus,https://www.lakecitysc.gov/Bids.aspx
 westseneca.gov,Town of West Seneca,NY,City,civicplus,https://www.westseneca.gov/Bids.aspx
 santaclarautah.gov,Santa Clara City,UT,City,own page,https://www.santaclarautah.gov/2026/12/request-for-proposals-fire-and-emergency-medical-services-impact-fee-facilities-plan-and-impact-fee-analysis/
@@ -5171,7 +5171,7 @@ comanchetexas.gov,City of Comanche,TX,City,blocked,
 blackbutteranch.com,Black Butte Ranch,OR,City,own page,https://www.blackbutteranch.com/groups/request-for-proposal/
 villageofnewparisoh.gov,Village of New Paris,OH,City,unreachable,
 praymontana.net,Pray,MT,City,unreachable,
-lansingmi.gov,City of Lansing - Information Technology,MI,City,own page,https://www.lansingmi.gov/purchasing
+lansingmi.gov,Lansing,MI,City,own page,https://www.lansingmi.gov/purchasing
 cliftonspringsny.gov,Village of Clifton Springs,NY,City,own page,https://www.cliftonspringsny.gov/bidsandrfps
 thecityofharrisburgil.com,Harrisburg,IL,City,unreachable,
 somersct.gov,Town of Somers,CT,City,own page,https://www.somersct.gov/departments/public_works/engineering.php
@@ -5200,7 +5200,7 @@ cityofdenhamsprings.com,Denham Springs,LA,City,own page,https://www.cityofdenham
 wheatfieldpd-in.gov,Wheatfield Police Department,IN,City,unreachable,
 sandylakeborough.com,Sandy Lake,PA,City,no bids page found,
 farmlandindiana.org,Farmland,IN,City,unreachable,
-longbeach.gov,City of Long Beach California,CA,City,own page,https://www.longbeach.gov/finance/business-info/purchasing-division/
+longbeach.gov,Long Beach,CA,City,own page,https://www.longbeach.gov/finance/business-info/purchasing-division/
 ci.wisner.ne.us,Wisner,NE,City,no bids page found,
 franklincountyohio.gov,Franklin County Data Center,OH,County,blocked,
 townofdannemora.gov,Town of Dannemora,NY,City,blocked,
@@ -5275,7 +5275,7 @@ townofyountville.gov,Town of Yountville,CA,City,no bids page found,
 rowancountync.gov,County of Rowan,NC,County,civicplus,https://www.rowancountync.gov/Bids.aspx
 cotterar.gov,City of Cotter,AR,City,no bids page found,
 shinnecocknation.com,Shinnecock Reservation,NY,City,unreachable,
-manchesternh.gov,City of Manchester NH,NH,City,own page,https://www.manchesternh.gov/Departments/Human-Resources/Policies-and-Handbook/Solicitation-Policy
+manchesternh.gov,Manchester,NH,City,own page,https://www.manchesternh.gov/Departments/Human-Resources/Policies-and-Handbook/Solicitation-Policy
 mounthopeny.gov,Town Of Mount Hope,NY,City,no bids page found,
 guilfordtownship.us,Guilford Township,OH,City,no bids page found,
 leesburgflorida.gov,City of Leesburg Florida,FL,City,own page,https://www.leesburgflorida.gov/procurement/purchasing.php
@@ -5360,7 +5360,7 @@ aurorasd.govoffice3.com,Aurora,SD,City,no bids page found,
 townofbarre.com,Barre,MA,City,own page,https://www.townofbarre.com/rfps
 mansfieldga.gov,City of Mansfield,GA,City,no bids page found,
 blaircountypa.gov,County of Blair,PA,County,no bids page found,
-montcopavotes.gov,Montgomery County Pennsylvania,PA,County,unreachable,
+montcopavotes.gov,Montgomery County Pennsylvania,PA,County,own page,https://www.montgomerycountypa.gov/departments/office-procurement
 cityofjacksonal.com,Jackson,AL,City,no bids page found,
 springcitypa.gov,Spring City Borough,PA,City,blocked,
 coj.net,Duval County,FL,City,own page,https://www.jacksonville.gov/departments/public-works/engineering-and-construction-management/prospective-bid-opportunities
@@ -5514,7 +5514,7 @@ townofgilbertsc.com,Gilbert,SC,City,no bids page found,
 minersvillepa.gov,Minersville Borough,PA,City,no bids page found,
 cityofbasehor.org,Basehor,KS,City,civicplus,https://www.cityofbasehor.org/Bids.aspx
 scottky.gov,Scott County Fiscal Court,KY,County,own page,https://scottky.gov/notes/
-greenfieldlaxwi.gov,Town of Greenfield,WI,City,unreachable,
+greenfieldlaxwi.gov,Town of Greenfield,WI,City,no bids page found,
 bernein.com,Berne,IN,City,no bids page found,
 weippe.com,Weippe,ID,City,no bids page found,
 townoftrentonsc.gov,Town of Trenton SC,SC,City,no bids page found,
@@ -5599,7 +5599,7 @@ brocton.org,Brocton,IL,City,no bids page found,
 saddleriver.gov,Borough of Saddle River,NJ,City,bidnet,https://www.bidnetdirect.com/new-jersey/boroughofsaddleriver
 mountprospect.org,Mount Prospect,IL,City,no bids page found,
 morrowcountyor.gov,Morrow County Government,OR,County,own page,https://www.morrowcountyor.gov/user/login?current=rfps
-haakoncounty.gov,Haakon County,SD,County,unreachable,
+haakoncounty.gov,Haakon County,SD,County,disallowed,
 maharishivediccity-iowa.gov,Maharishi Vedic City,IA,City,no bids page found,
 danaia.gov,City of Dana,IA,City,no bids page found,
 cityofhemphill.com,Hemphill,TX,City,civicplus,https://www.cityofhemphill.com/Bids.aspx
@@ -5935,7 +5935,7 @@ courtlandtwpmi.gov,Courtland Township,MI,City,no bids page found,
 cityofdenveriowa.com,Denver,IA,City,no bids page found,
 poloil.gov,City of Polo,IL,City,no bids page found,
 churchillborough.com,Churchill,PA,City,blocked,
-jerseycitynj.gov,City of Jersey City,NJ,City,bidnet,https://www.bidnetdirect.com/new-jersey/cityofjerseycity
+jerseycitynj.gov,Jersey City,NJ,City,bidnet,https://www.bidnetdirect.com/new-jersey/cityofjerseycity
 northoaksmn.gov,City of North Oaks,MN,City,no bids page found,
 berriencountyga.gov,Berrien County Government,GA,County,unreachable,
 mauricerivertwp.org,Maurice River Township,NJ,City,no bids page found,
@@ -6060,7 +6060,7 @@ manitouspringsco.gov,Ciy of Manitou Springs ,CO,City,blocked,
 newberlinpa.us,New Berlin,PA,City,no bids page found,
 stantontownshipmn.gov,"Township of Stanton, MN",MN,City,no bids page found,
 pineplains-ny.gov,Town of Pine Plains,NY,City,no bids page found,
-riversideca.gov,"City of Riverside, California",CA,City,no bids page found,
+riversideca.gov,Riverside,CA,City,no bids page found,
 ci.drexel.nc.us,Drexel,NC,City,disallowed,
 cityofmonmouthil.gov,City of Monmouth,IL,City,unreachable,
 basalt.net,Basalt,CO,City,civicplus,https://www.basalt.net/Bids.aspx
@@ -6860,7 +6860,7 @@ newhanoverpa.gov,New Hanover Township,PA,City,own page,https://www.newhanoverpa.
 schuylkilltwp.com,Schuylkill Township,PA,City,civicplus,https://schuylkilltwp.org/Bids.aspx
 odessawa.com,Odessa,WA,City,unreachable,
 villageofransom.com,Ransom,IL,City,unreachable,
-texaswi.gov,Town of Texas,WI,City,unreachable,
+texaswi.gov,Town of Texas,WI,City,no bids page found,
 southhutchinson.gov,City of South Hutchinson,KS,City,no bids page found,
 kaaawa.net,Kaʻaʻawa,HI,City,unreachable,
 cityofgreersc.gov,City of Greer,SC,City,opengov,https://procurement.opengov.com/portal/cityofgreer\\\
@@ -7093,7 +7093,7 @@ thompsonoh.gov,Thompson Fire Department,OH,City,unreachable,
 comanchecountyks.gov,Comanche County,KS,County,unreachable,
 baltimoreohio.org,Baltimore,OH,City,blocked,
 lincolncountyne.gov,Lincoln County,NE,County,no bids page found,
-nnva.gov,City of Newport News,VA,City,no bids page found,
+nnva.gov,Newport News,VA,City,no bids page found,
 coahomacountyms.gov,Coahoma County,MS,County,unreachable,
 townofmarshfieldwi.gov,Town of Marshfield,WI,City,unreachable,
 clarksvilletx.com,Clarksville City,TX,City,disallowed,
@@ -7615,7 +7615,7 @@ wycokck.gov,"Unified Government of Wyandotte County and Kansas City, Kansas",KS,
 cityofepa.org,East Palo Alto,CA,City,own page,https://www.cityofepa.org/user/login?current=rfps
 fortbendcountytx.gov,Fort Bend County,TX,County,bonfire,https://fortbendcountytx.bonfirehub.com/portal/?tab=openOpportunities
 sacredheart.edu,Sacred Heart University,CT,City,no bids page found,
-bensonvermont.gov,"Town of Benson, Vermont",VT,City,unreachable,
+bensonvermont.gov,"Town of Benson, Vermont",VT,City,no bids page found,
 townofellington.org,Ellington,WI,City,unreachable,
 carmeltownship-mi.gov,Carmel Township,MI,City,no bids page found,
 townofcanisteony.gov,"Town of Canisteo - Canisteo, NY",NY,City,no bids page found,
@@ -7775,7 +7775,7 @@ forsythcountync.gov,Forsyth County,NC,County,no bids page found,
 kamascityut.gov,Kamas City,UT,City,no bids page found,
 washingtontwpacpa.gov,Washington Township Armstrong County PA,PA,City,no bids page found,
 northbrookil.gov,Village of Northbrook,IL,City,unreachable,
-eugene-or.gov,City of Eugene ISD,OR,City,blocked,
+eugene-or.gov,Eugene,OR,City,blocked,
 stowmunicourtoh.gov,Stow Municipal Court,OH,City,no bids page found,
 cityofcoolidgetx.com,Coolidge,TX,City,no bids page found,
 campbellsville.us,Campbellsville,KY,City,own page,https://campbellsville.us/bids-procurements/
@@ -8425,7 +8425,7 @@ laurelne.com,Laurel,NE,City,own page,https://laurelne.com/office-space/
 evansville-wy.gov,Town of Evansville,WY,City,unreachable,
 wishek-nd.com,Wishek,ND,City,no bids page found,
 falloncountymt.gov,Fallon County of Montana,MT,County,own page,https://falloncountymt.gov/category/commission/public-notices/request-for-proposal-r-f-p/
-baltimorecity.gov,Baltimore City Office of Information and Technology,MD,City,own page,https://www.baltimorecity.gov/mwbd/our-work/bidding-contracting-opportunities
+baltimorecity.gov,Baltimore,MD,City,own page,https://www.baltimorecity.gov/mwbd/our-work/bidding-contracting-opportunities
 boonenc.gov,Town of Boone,NC,City,civicplus,https://www.boonenc.gov/Bids.aspx
 staples.govoffice.com,Staples,MN,City,no bids page found,
 brazil.in.gov,Brazil,IN,City,no bids page found,
@@ -8475,7 +8475,7 @@ mantorville.com,Mantorville,MN,City,no bids page found,
 nbfl.gov,City of Neptune Beach,FL,City,no bids page found,
 cityofcapitola.gov,City of Capitola,CA,City,civicplus,https://www.cityofcapitola.gov/Bids.aspx
 cityofhaydenlake.gov,CITY OF HAYDEN LAKE,ID,City,no bids page found,
-leaguecitytx.gov,City of League City,TX,City,civicplus,https://www.leaguecitytx.gov/Bids.aspx
+leaguecitytx.gov,League City,TX,City,civicplus,https://www.leaguecitytx.gov/Bids.aspx
 plymouth-ma.gov,Town of Plymouth,MA,City,civicplus,https://www.plymouth-ma.gov/Bids.aspx
 cityofsomerset.com,Somerset,KY,City,no bids page found,
 westhazletonboro.org,West Hazleton,PA,City,no bids page found,
@@ -8526,7 +8526,7 @@ sanrafael.gov,City of San Rafael,CA,City,no bids page found,
 mcdonaldcountymohealth.gov,Mcdonald County Health Department,MO,County,unreachable,
 goosecreeksc.gov,City of Goose Creek,SC,City,own page,https://www.goosecreeksc.gov/government/vendor-solicitations/archived-projects
 longbeachms.gov,City of Long Beach,MS,City,unreachable,
-miramarfl.gov,The City of Miramar,FL,City,blocked,
+miramarfl.gov,Miramar,FL,City,blocked,
 weldmotorvehicle.gov,Weld County Government,CO,County,blocked,
 town-ophir.co.gov,Ophir,CO,City,unreachable,
 pinsonal.gov,"City of Pinson, Al.",AL,City,own page,https://pinsonal.gov/bid-openings/
@@ -8697,7 +8697,7 @@ meekercountymn.gov,Meeker County,MN,County,civicplus,https://www.meekercountymn.
 carlylelake.com,Carlyle,IL,City,blocked,
 gratiot.us,Gratiot,WI,City,no bids page found,
 bostonga.com,Boston,GA,City,no bids page found,
-birminghamal.gov,City of Birmingham,AL,City,no bids page found,
+birminghamal.gov,Birmingham,AL,City,no bids page found,
 philcampbellal.gov,Town of Phil Campbell,AL,City,unreachable,
 ci.aitkin.mn.us,Aitkin,MN,City,own page,https://www.ci.aitkin.mn.us/notices
 montcalmcountymi.gov,County of Montcalm,MI,County,no bids page found,
@@ -9394,7 +9394,7 @@ northfieldil.org,Northfield,IL,City,civicplus,https://www.northfieldil.org/Bids.
 albionidaho.gov,City of Albion,ID,City,no bids page found,
 arapahoesheriff.gov,Arapahoe Conty,CO,County,unreachable,
 crossplainstn.gov,City of Cross Plains,TN,City,no bids page found,
-monticelloga.org,Monticello,GA,City,unreachable,
+monticelloga.org,Monticello,GA,City,blocked,
 alexandrianj.gov,Alexandria Township,NJ,City,own page,https://www.alexandrianj.gov/government/bid-documents
 mobilecountyal.gov,Mobile County Commission,AL,County,own page,https://www.mobilecountyal.gov/bids/
 townofbishop.gov,"Town of Bishop, GA",GA,City,unreachable,
@@ -9978,7 +9978,7 @@ burlingtonvt.gov,City of Burlington,VT,City,civicplus,https://www.burlingtonvt.g
 quintanatx.org,Quintana,TX,City,no bids page found,
 franklin-townshipohio.gov,Franklin Township Board of Trustees,OH,City,no bids page found,
 townofnorthberwick.org,North Berwick,ME,City,no bids page found,
-wvc-ut.gov,City of West Valley,UT,City,bonfire,https://utah.bonfirehub.com/
+wvc-ut.gov,West Valley City,UT,City,bonfire,https://utah.bonfirehub.com/
 maricoparecorder.gov,Maricopa County Recorders Office,AZ,County,no bids page found,
 montville-ct.gov,Town of Montville,CT,City,own page,https://www.montville-ct.gov/form-repository/moxley-road-bridge-project-bid-no2023-9/
 corningca.gov,City of Corning,CA,City,unreachable,
@@ -10033,7 +10033,7 @@ chesilhurstboro.org,Chesilhurst,NJ,City,no bids page found,
 moronicity.gov,Moroni City,UT,City,blocked,
 townofgibsonwi.gov,Town of Gibson,WI,City,no bids page found,
 nixamo.gov,City of Nixa,MO,City,unreachable,
-ontarioca.gov,City of Ontario,CA,City,no bids page found,
+ontarioca.gov,Ontario,CA,City,no bids page found,
 jeffersonvotesfl.gov,Jefferson County SOE Office,FL,County,no bids page found,
 flaglersheriff.gov,Flagler County Sheriff's Office,FL,County,no bids page found,
 townofexcelsiorwi.gov,Town of Excelsior,WI,City,no bids page found,
@@ -10626,7 +10626,7 @@ winchesterct.gov,Town of Winchester,CT,City,own page,https://winchesterct.gov/bi
 senoia.gov,City of Senoia,GA,City,unreachable,
 townofcrescent.com,Crescent,WI,City,no bids page found,
 garlandcountyarvote.gov,Garland County Election Commission,AR,County,unreachable,
-rochestermn.gov,The City of Rochester,MN,City,questcdn,https://www.questcdn.com/
+rochestermn.gov,Rochester,MN,City,questcdn,https://www.questcdn.com/
 hillburn.org,Hillburn,NY,City,no bids page found,
 fairlawn.org,Fair Lawn,NJ,City,no bids page found,
 townofparkerarizona.com,Parker,AZ,City,no bids page found,
@@ -10674,7 +10674,7 @@ goshensheriff.gov,Goshen County Sheriff,WY,County,civicplus,https://www.goshensh
 cecilcountymd.gov,Cecil County Government,MD,County,civicplus,https://www.cecilcountymd.gov/Bids.aspx
 graftonnd.gov,City of Grafton,ND,City,own page,https://www.graftonnd.gov/news_detail_T2_R49.php
 villageofmontourfalls.gov,Village of Montour Falls,NY,City,no bids page found,
-oakesdale.org,Oakesdale,WA,City,unreachable,
+oakesdale.org,Oakesdale,WA,City,no bids page found,
 turlockca.gov,City of Turlock,CA,City,no bids page found,
 cityofrushville.in.gov,Rushville,IN,City,own page,https://www.cityofrushville.in.gov/departments-services/public-works/rfps-request-for-proposals/
 southgatemi.gov,City of Southgate,MI,City,beaconbid,https://www.beaconbid.com/solicitations/city-of-southgate
@@ -11058,7 +11058,7 @@ camphillborough.com,Camp Hill,PA,City,disallowed,
 beaumont-ca.gov,"City of Beaumont, California",CA,City,unreachable,
 leonianj.gov,Borough of Leonia,NJ,City,blocked,
 mattapoisettpolice.gov,Mattapoisett Police Department,MA,City,no bids page found,
-villageofquogueny.gov,Village of Quogue,NY,City,unreachable,
+villageofquogueny.gov,Village of Quogue,NY,City,no bids page found,
 wylietexas.gov,City of Wylie,TX,City,disallowed,
 cityofoneontany.gov,City of Oneonta,NY,City,disallowed,
 ploverwi.gov,Village of Plover,WI,City,civicplus,https://www.ploverwi.gov/Bids.aspx
@@ -11246,7 +11246,7 @@ verobeach.gov,City of Vero Beach,FL,City,no bids page found,
 tourstaffordva.com,Stafford,VA,City,no bids page found,
 gospercountyne.gov,Gosper County,NE,County,own page,https://gospercountyne.gov/wp-login.php?redirect_to=https%3A%2F%2Fgospercountyne.gov%2Fbids-contracts-rfps%2F
 cityofpevelymo.gov,City of Pevely,MO,City,blocked,
-cityofclaycenter.com,Clay Center,KS,City,unreachable,
+cityofclaycenter.com,Clay Center,KS,City,no bids page found,
 exploresouthportnc.gov,Explore Southport (Community Relations Department),NC,City,no bids page found,
 cityofcorydoniowa.com,Corydon,IA,City,own page,https://www.cityofcorydoniowa.com/news-detail?item_id=36802
 cityofnewtonga.com,Newton,GA,City,no bids page found,
@@ -11742,7 +11742,7 @@ tupeloms.gov,City Of Tupelo,MS,City,no bids page found,
 fallschurchva.gov,City of Falls Church,VA,City,civicplus,https://www.fallschurchva.gov/Bids.aspx
 rushcountykansas.gov,Rush County,KS,County,no bids page found,
 townofcazenoviany.gov,Town of Cazenovia,NY,City,own page,https://townofcazenoviany.gov/news-and-public-notices/bids-page
-nashville.gov,"Metropolitan Government of Nashville & Davidson County, Tennessee",TN,City,no bids page found,
+nashville.gov,Nashville,TN,City,no bids page found,
 haytownshipmi.gov,Township of Hay,MI,City,blocked,
 mystic.org,Mystic,CT,City,no bids page found,
 ryenh.gov,"Town of Rye, New Hampshire",NH,City,no bids page found,
@@ -13167,7 +13167,7 @@ sewickleyhills.com,Sewickley Hills,PA,City,no bids page found,
 lanesborough-ma.gov,Town of Lanesborough,MA,City,own page,https://www.lanesborough-ma.gov/business/bid_opportunities.php
 votedavidsoncountync.gov,Davidson County Board of Elections,NC,County,no bids page found,
 arroyogrande.org,Arroyo Grande,CA,City,civicplus,https://www.arroyogrande.org/Bids.aspx
-springfield-ma.gov,City of Springfield Massachusetts,MA,City,own page,https://www.springfield-ma.gov/finance/bid-process
+springfield-ma.gov,Springfield,MA,City,own page,https://www.springfield-ma.gov/finance/bid-process
 lodica.gov,City of Lodi,CA,City,unreachable,
 kennett-square.pa.us,Kennett Square,PA,City,unreachable,
 saultcity.com,Sault Ste. Marie,MI,City,blocked,
@@ -13395,7 +13395,7 @@ villahillsky.org,Villa Hills,KY,City,own page,https://villahillsky.org/governmen
 townofglenville.gov,Town of Glenville,NY,City,no bids page found,
 villageofphelpsny.gov,Village of Phelps New York,NY,City,no bids page found,
 fayetteal.org,Fayette,AL,City,no bids page found,
-slc.gov,Salt Lake City Corporation,UT,City,blocked,
+slc.gov,Salt Lake City,UT,City,blocked,
 detroitor.gov,City of Detroit,OR,City,no bids page found,
 cynthianaky.gov,City of Cynthiana,KY,City,no bids page found,
 phoenixcourt.gov,Phoenix Municipal Court - City of Phoenix,AZ,City,no bids page found,
@@ -14014,13 +14014,13 @@ woodscountyok.gov,Woods County,OK,County,no bids page found,
 essexcountynj.gov,County of Essex,NJ,County,unreachable,
 jocomoema.gov,Johnson County Missouri Emergency Managment Agency,MO,County,civicplus,https://www.jocomo.gov/Bids.aspx
 townofdaytonny.gov,Town of Dayton,NY,City,no bids page found,
-hayward-ca.gov,CITY OF HAYWARD,CA,City,no bids page found,
+hayward-ca.gov,Hayward,CA,City,no bids page found,
 fairfaxcountyvirginia.gov,Fairfax County Government,VA,County,unreachable,
 dightonkansas.com,Dighton,KS,City,no bids page found,
 orangetownshipioniami.gov,Orange Township,MI,City,no bids page found,
 faithsd.com,Faith,SD,City,unreachable,
 cityofhaleyville.com,Haleyville,AL,City,own page,https://cityofhaleyville.com/economic-development
-bellevuewa.gov,City of Bellevue,WA,City,no bids page found,
+bellevuewa.gov,Bellevue,WA,City,no bids page found,
 bristolnh.gov,Town of Bristol,NH,City,own page,https://www.bristolnh.gov/DocumentCenter/View/3310/Cleaning-RFP---Update-081426?bidId=
 wallacecounty.net,Sharon Springs,KS,City,blocked,
 townofmackfordwi.gov,Town of Mackford,WI,City,no bids page found,
@@ -14179,7 +14179,7 @@ calhounalsheriff.gov,Calhoun County Sheriff’s Office,AL,County,unreachable,
 oxfordpdmi.gov,Oxford Police,MI,City,unreachable,
 townofviroquawi.gov,Town of Viroqua,WI,City,own page,"https://www.vernoncountywi.gov/government/sealed_bids,_rpf_s___rfq_s/index.php"
 personcountync.gov,Person County,NC,County,blocked,
-leroyohio.com,LeRoy Township,OH,City,unreachable,
+leroyohio.com,LeRoy Township,OH,City,no bids page found,
 kalcounty.gov,Kalamazoo County,MI,County,blocked,
 hawkeyeia.gov,City of Hawkeye,IA,City,no bids page found,
 burlingtonwy.gov,Town of Burlington,WY,City,no bids page found,
@@ -14540,7 +14540,7 @@ beachwoodusa.com,Beachwood,NJ,City,civicplus,https://www.beachwoodusa.com/Bids.a
 belleislefl.gov,"City of Belle Isle, Florida",FL,City,own page,https://www.belleislefl.gov/police/page/door-door-solicitation
 jaspertn.gov,Town of Jasper,TN,City,no bids page found,
 ovaz.gov,Town of Oro Valley,AZ,City,blocked,
-cabq.gov,City  of Albuquerque New Mexico,NM,City,bonfire,https://cabq.bonfirehub.com/
+cabq.gov,Albuquerque,NM,City,bonfire,https://cabq.bonfirehub.com/
 cityofsavannah.org,Savannah,TN,City,vendorregistry,https://vrapp.vendorregistry.com/Vendor/Register/Index/savannah-tn-vendor-registration
 cityofirrigon.org,Irrigon,OR,City,no bids page found,
 oswegoil.gov,Village of Oswego,IL,City,unreachable,
@@ -14814,7 +14814,7 @@ cityofkellogg.com,Kellogg,ID,City,blocked,
 arcadiaindiana.org,Arcadia,IN,City,no bids page found,
 wpgov.com,Winter Park,CO,City,bidnet,http://www.bidnetdirect.com
 ridgecrestca.gov,City of Ridgecrest,CA,City,civicplus,https://ridgecrest-ca.gov/Bids.aspx
-lafayettela.gov,Lafayette City-Parish Consolidated Government,LA,City,own page,https://www.lafayettela.gov/business-development/bids-and-purchasing/vendor-information/vendor-registration-information/
+lafayettela.gov,Lafayette,LA,City,own page,https://www.lafayettela.gov/business-development/bids-and-purchasing/vendor-information/vendor-registration-information/
 mineralcountychamber.com,Hawthorne,NV,City,no bids page found,
 conashaughlakes.com,Conashaugh Lakes,PA,City,no bids page found,
 priorlakemn.gov,City of Prior Lake,MN,City,civicplus,https://www.priorlakemn.gov/Bids.aspx
@@ -15026,7 +15026,7 @@ bedfordcountyvaes.gov,"Bedford County, Virginia",VA,County,unreachable,
 wilburwa.gov,Town of Wilbur,WA,City,no bids page found,
 jonesboroughtn.org,Jonesborough,TN,City,own page,https://www.jonesboroughtn.org/bids
 cityofcedarvale.com,Cedar Vale,KS,City,no bids page found,
-fortmyers.gov,City Of Fort Myers,FL,City,no bids page found,
+fortmyers.gov,Fort Myers,FL,City,no bids page found,
 ci.galena.ak.us,Galena,AK,City,no bids page found,
 mentonein.gov,Town of Mentone,IN,City,no bids page found,
 mercercountysheriffohio.gov,Mercer County Sheriff's Office,OH,County,no bids page found,
@@ -15509,7 +15509,7 @@ townofelbany.gov,TOWN OF ELBA,NY,City,no bids page found,
 townofcaledoniacolumbiawi.gov,"Town of Caledonia, Columbia County, WI",WI,City,no bids page found,
 warrencohealthoh.gov,Warren County Health District,OH,County,no bids page found,
 rockinghamcountync.gov,Rockingham County Government,NC,County,blocked,
-sudlersville.org,Sudlersville,MD,City,unreachable,
+sudlersville.org,Sudlersville,MD,City,no bids page found,
 townofnepeuskun.gov,Town of Nepeuskun,WI,City,no bids page found,
 cheyenne.gov,City of Cheyenne,WY,City,blocked,
 albanyca.gov,Citiy of Albany,CA,City,blocked,
@@ -15609,7 +15609,7 @@ hamiltonma.gov,Town of Hamilton,MA,City,civicplus,https://www.hamiltonma.gov/Bid
 eastprovidenceri.gov,City of East Providence,RI,City,bidnet,https://www.bidnetdirect.com/rhode-island/eastprovidence
 lakewoodtownshipmn.gov,Town of Lakewood,MN,City,no bids page found,
 norwichct.gov,City of Norwich,CT,City,bonfire,https://norwichct.bonfirehub.com/portal/?tab=openOpportunities
-fortworthtexas.gov,City of Fortworth ,TX,City,blocked,
+fortworthtexas.gov,Fort Worth,TX,City,blocked,
 piercecitymo.gov,"City of Pierce City, MO",MO,City,no bids page found,
 miamidadesheriff.gov,Miami-Dade Sheriff's Office,FL,County,unreachable,
 cityofbeverlyhillsmo.org,Beverly Hills,MO,City,no bids page found,
@@ -15652,7 +15652,7 @@ coopercohealth.gov,Cooper County Public Health Center,MO,County,own page,https:/
 cityofoskaloosaks.org,Oskaloosa,KS,City,no bids page found,
 talgov.com,Tallahassee,FL,City,bonfire,https://talgov.bonfirehub.com/portal/?tab=openOpportunities
 oakham-ma.gov,Town of Oakham,MA,City,no bids page found,
-independencemo.gov,City of Independence Missouri,MO,City,no bids page found,
+independencemo.gov,Independence,MO,City,no bids page found,
 townofbaggs.com,Baggs,WY,City,no bids page found,
 freevilleny.org,Freeville,NY,City,no bids page found,
 millersburgky.com,Millersburg,KY,City,no bids page found,
@@ -15714,7 +15714,7 @@ cityofwaukon.com,Waukon,IA,City,no bids page found,
 haycocktownship.gov,Haycock Township,PA,City,no bids page found,
 highmoresd.govoffice3.com,Highmore,SD,City,no bids page found,
 cityofclifton.com,Clifton,TN,City,no bids page found,
-pompanobeachfl.gov,City of Pompano Beach,FL,City,no bids page found,
+pompanobeachfl.gov,Pompano Beach,FL,City,no bids page found,
 stanfordny.gov,Town of Stanford,NY,City,no bids page found,
 ci.beemer.ne.us,Beemer,NE,City,no bids page found,
 albiontwpmi.gov,Albion Township,MI,City,no bids page found,
@@ -15722,7 +15722,7 @@ northstpaul.gov,City of North St. Paul,MN,City,unreachable,
 marioncounty911illinois.gov,Marion County ETSB,IL,County,no bids page found,
 milbanksd.gov,City of Milbank,SD,City,no bids page found,
 rosevilleoh.gov,Village of Roseville,OH,City,no bids page found,
-louisvilleky.gov,Louisville Jefferson County Metro Government,KY,City,blocked,
+louisvilleky.gov,Louisville,KY,City,blocked,
 co.faribault.mn.us,Easton,MN,City,no bids page found,
 morrillnepd.gov,Morrill Police Department,NE,City,unreachable,
 townofsullivanny.gov,Town of Sullivan,NY,City,no bids page found,
@@ -16103,7 +16103,7 @@ glendowy.com,Glendo,WY,City,unreachable,
 iroquoiscountyil.gov,Iroquois County,IL,County,blocked,
 stewartstown.org,Stewartstown,PA,City,no bids page found,
 kingstonsprings-tn.gov,The Town of Kingston Springs,TN,City,unreachable,
-fontanaca.gov,City of Fontana,CA,City,no bids page found,
+fontanaca.gov,Fontana,CA,City,no bids page found,
 villageofbrownvilleny.gov,Village of Brownville NY,NY,City,no bids page found,
 moorehaven.org,Moore Haven,FL,City,own page,https://moorehaven.org/ccpwa-calling-for-bids/
 newcastleky.com,New Castle,KY,City,own page,https://www.newcastleky.com/procurement
@@ -16215,7 +16215,7 @@ stlucieco.gov,St. Lucie County,FL,County,blocked,
 issaquahwa.gov,City of Issaquah,WA,City,blocked,
 townofwoodstock.org,Woodstock,VT,City,own page,https://www.townofwoodstock.org/departments/request-for-proposals
 stl.gov,City of St. Louis,MO,City,own page,https://www.stlouis-mo.gov/government/departments/parks/forestry/documents/rfp-tree-removal-dec-2026.cfm
-aguadulce-ca.com,Agua Dulce,CA,City,unreachable,
+aguadulce-ca.com,Agua Dulce,CA,City,disallowed,
 haddonhts.com,Haddon Heights,NJ,City,civicplus,https://www.haddonhts.com/Bids.aspx
 dundeevillagemi.gov,Village of Dundee,MI,City,unreachable,
 pacificcountysheriff.gov,Pacific County Sheriff's Office,WA,County,no bids page found,
@@ -16286,7 +16286,7 @@ first5alameda.gov,First 5 Alameda County,CA,County,unreachable,
 cachesheriff.gov,Cache County,UT,County,unreachable,
 medfordtownship.com,Medford,NJ,City,own page,https://medfordtownship.com/bids/
 chathamtownship-nj.gov,Township of Chatham,NJ,City,own page,https://chathamtownship.org/resources/public-bids-rfps-rfqs/
-villageofwaldenny.gov,The Village of Walden,NY,City,unreachable,
+villageofwaldenny.gov,The Village of Walden,NY,City,no bids page found,
 townofblowingrocknc.gov,Town of Blowing Rock,NC,City,civicplus,https://www.blowingrock.gov/Bids.aspx
 fultontownship.com,Fulton Township,PA,City,own page,https://www.fultontownship.com/2018-includes-bid-forms
 cressonborough.com,Cresson,PA,City,blocked,
@@ -16696,7 +16696,7 @@ hayesville.org,Hayesville,NC,City,no bids page found,
 langhorneborough.com,Langhorne,PA,City,no bids page found,
 belmontme.org,Belmont,ME,City,own page,https://belmontme.org/index.asp?SEC=98C08280-165B-449D-BCAA-598F81608039
 winslowtownship.com,Winslow,NJ,City,opengov,https://procurement.opengov.com/portal/winslowtownship?status=all
-villageofoblong.com,Oblong,IL,City,unreachable,
+villageofoblong.com,Oblong,IL,City,no bids page found,
 collincountytx.gov,Collin County Government,TX,County,no bids page found,
 atlantaindiana.com,Atlanta,IN,City,no bids page found,
 eaglelakemn.gov,City of Eagle Lake,MN,City,no bids page found,
@@ -17655,7 +17655,7 @@ districttownship.org,District Township,PA,City,no bids page found,
 monticelloar.gov,City of Monticello,AR,City,no bids page found,
 middletown.delaware.gov,Middletown,DE,City,own page,https://www.middletown.delaware.gov/bids/
 newportnewsva.gov,City of Newport News,VA,City,unreachable,
-maladidaho.org,Malad City,ID,City,unreachable,
+maladidaho.org,Malad City,ID,City,no bids page found,
 oldsmarfl.gov,City of Oldsmar,FL,City,no bids page found,
 redbirdok.org,Redbird,OK,City,no bids page found,
 lvmpd.gov,Las Vegas Metropolitan Police Department,NV,County,blocked,
@@ -17698,7 +17698,7 @@ soconj.gov,"Somerset County, NJ",NJ,County,blocked,
 horiconwi.gov,City of Horicon,WI,City,civicplus,https://www.horiconwi.gov/Bids.aspx
 dallascenter.com,Dallas Center,IA,City,no bids page found,
 starkcountyohio.gov,Stark County Government,OH,County,own page,https://www.starkcountyohio.gov/i_want_to/apply_for/bid_opportunities.php
-lasvegasnevada.gov,City of Las Vegas NV,NV,City,own page,https://www.lasvegasnevada.gov/Business/Purchasing
+lasvegasnevada.gov,Las Vegas,NV,City,own page,https://www.lasvegasnevada.gov/Business/Purchasing
 rockdalecountyga.gov,Rockdale County,GA,County,bidnet,https://www.bidnetdirect.com/georgia/rockdalecounty
 townoflessor.com,Lessor,WI,City,own page,https://townoflessor.com/2025/06/07/advertisement-for-road-bids-2/
 edwardsvilleks.org,Edwardsville,KS,City,civicplus,https://www.edwardsvilleks.org/Bids.aspx
@@ -18228,7 +18228,7 @@ wdm.iowa.gov,West Des Moines,IA,City,blocked,
 detroit.gov,City of Detroit,MI,City,unreachable,
 gearycountysheriff.gov,Geary County Sheriff,KS,County,no bids page found,
 readysouthtexas.gov,City of San Antonio,TX,City,disallowed,
-littlerock.gov,City,AR,City,bonfire,https://littlerock.bonfirehub.com/login/registration
+littlerock.gov,Little Rock,AR,City,bonfire,https://littlerock.bonfirehub.com/login/registration
 newcanaanct.gov,Town of New Canaan,CT,City,unreachable,
 crookcountyor.gov,Crook County,OR,County,civicplus,https://www.crookcountyor.gov/Bids.aspx
 oaklandcountymi.gov,Oakland County Michigan,MI,County,bidnet,https://www.bidnetdirect.com/mitn/oakland-county
@@ -18394,7 +18394,7 @@ madisoncountymt.gov,Madison County Board of Commissioners,MT,County,civicplus,ht
 stratfordnj.org,Stratford,NJ,City,civicplus,https://www.stratfordnj.org/Bids.aspx
 independencecircuitclerkar.gov,Independence County Circuit Clerk,AR,County,unreachable,
 casselton.com,Casselton,ND,City,own page,https://www.casselton.com/business-opportunities
-sandyspringsga.gov,City of Sandy Springs,GA,City,no bids page found,
+sandyspringsga.gov,Sandy Springs,GA,City,no bids page found,
 cityofcornell.com,Cornell,WI,City,no bids page found,
 narragansettri.gov,Town of Narragansett,RI,City,civicplus,https://www.narragansettri.gov/Bids.aspx
 cityofdurantiowa.com,Durant,IA,City,no bids page found,
@@ -18522,7 +18522,7 @@ masoncourtoh.gov,Mason Municipal Court,OH,City,no bids page found,
 charitonco.gov,Chariton County Missouri,MO,County,no bids page found,
 yonkersny.gov,City of Yonkers,NY,City,blocked,
 eaglepd-co.gov,"Town of Eagle, CO",CO,City,unreachable,
-detroitmi.gov,City of Detroit - ITSD,MI,City,bonfire,https://detroit.bonfirehub.com/
+detroitmi.gov,Detroit,MI,City,bonfire,https://detroit.bonfirehub.com/
 cityofclare.gov,City of Clare,MI,City,no bids page found,
 snellville.gov,City of Snellville,GA,City,own page,https://www.snellville.gov/administration/bid-information
 vanmeteria.gov,"City of Van Meter, Iowa",IA,City,own page,https://www.vanmeteria.gov/city/city-documents/rfp-and-bid-postings/
@@ -18668,7 +18668,7 @@ sussexcountyclerknj.gov,Sussex County Clerk's Office,NJ,County,unreachable,
 bentleyks.gov,City of Bentley,KS,City,blocked,
 augusta-missouri.com,Augusta,MO,City,no bids page found,
 donaldoregon.gov,City of Donald ,OR,City,own page,https://www.donaldoregon.gov/engineeringrfp
-honolulu.gov,City and County of Honolulu,HI,City,no bids page found,
+honolulu.gov,Honolulu,HI,City,no bids page found,
 newportbeachca.gov,City of Newport Beach,CA,City,planetbids,https://pbsystem.planetbids.com/portal/22078/portal-home
 ci.bay-city.or.us,Bay City,OR,City,blocked,
 clarionpolicepa.gov,Clarion Borough,PA,City,unreachable,
@@ -19018,7 +19018,7 @@ hildalecity.gov,Hildale City,UT,City,no bids page found,
 westsac.gov,City of West Sacramento,CA,City,unreachable,
 ellington-ct.gov,Town of Ellington,CT,City,blocked,
 eastnewmarket.us,East New Market,MD,City,no bids page found,
-midvaleut.gov,Midvale City,UT,City,unreachable,
+midvaleut.gov,Midvale City,UT,City,own page,https://midvaleut.gov/bids-rfps
 cityofsafetyharbor.com,Safety Harbor,FL,City,no bids page found,
 townofsasserga.gov,Town of Sasser,GA,City,no bids page found,
 shadyhollow.org,Shady Hollow,TX,City,no bids page found,
@@ -19302,7 +19302,7 @@ northbranfordpdct.gov,Town of North Branford,CT,City,unreachable,
 bradleycountyconstablestn.gov,Bradley County Constables,TN,County,unreachable,
 laingsburg.gov,City of Laingsburg,MI,City,unreachable,
 macontwpmi.gov,Macon Township,MI,City,no bids page found,
-gilmercountywv.gov,Gilmer County Commission,WV,County,unreachable,
+gilmercountywv.gov,Gilmer County Commission,WV,County,no bids page found,
 cityofjacksonvilleoregon.com,Jacksonville,OR,City,unreachable,
 gilfordtownshipmi.gov,Gilford Township,MI,City,no bids page found,
 colebrooktownhall.org,Colebrook,CT,City,no bids page found,
@@ -19396,3 +19396,48 @@ ci.plymouth.ca.us,Plymouth,CA,City,unreachable,
 indycourts.gov,Marion Superior Court,IN,County,unreachable,
 paxtonil.com,Paxton,IL,City,unreachable,
 adamstennessee.org,Adams,TN,City,unreachable,
+dallascityhall.com,Dallas,TX,City,no bids page found,
+ocp.dc.gov,Washington,DC,City,own page,https://ocp.dc.gov/service/ocp-solicitations
+procurement.baltimorecity.gov,Baltimore,MD,City,own page,https://www.baltimorecity.gov/mwbd/our-work/bidding-contracting-opportunities
+bakersfieldcity.us,Bakersfield,CA,City,planetbids,https://www.planetbids.com/portal/portal.cfm?CompanyID=14660#
+cityoftulsa.org,Tulsa,OK,City,own page,https://www.cityoftulsa.org/government/departments/finance/selling-to-the-city/bid-opportunities-and-results/rfp-27-916-lifeguard-pool-management-services/
+auroragov.org,Aurora,CO,City,own page,https://www.auroragov.org/cms/one.aspx?pageId=16401730
+cityofhenderson.com,Henderson,NV,City,blocked,
+santa-ana.org,Santa Ana,CA,City,blocked,
+muni.org,Anchorage,AK,City,blocked,
+cityofpsl.com,Port St. Lucie,FL,City,blocked,
+toledo.oh.gov,Toledo,OH,City,planetbids,https://pbsystem.planetbids.com/portal/22576/portal-home
+cityofws.org,Winston-Salem,NC,City,civicplus,https://www.cityofws.org/Bids.aspx
+cityofchesapeake.net,Chesapeake,VA,City,no bids page found,
+cityofboise.org,Boise,ID,City,own page,https://www.cityofboise.org/departments/finance/purchasing/
+my.spokanecity.org,Spokane,WA,City,no bids page found,
+dsm.city,Des Moines,IA,City,bidexpress,https://www.bidexpress.com/businesses/27010/home
+cityofvancouver.us,Vancouver,WA,City,bidnet,https://www.bidnetdirect.com/washington/cityofvancouver?purchasingGroupId=700138901&origin=2
+srcity.org,Santa Rosa,CA,City,blocked,
+cityofrc.us,Rancho Cucamonga,CA,City,planetbids,https://pbsystem.planetbids.com/portal/14433/portal-home
+ggcity.org,Garden Grove,CA,City,no bids page found,
+cityofdenton.com,Denton,TX,City,blocked,
+wycokck.org,Kansas City,KS,City,blocked,
+cityofmesquite.com,Mesquite,TX,City,bidnet,https://www.bidnetdirect.com/texas/cityofmesquite
+cityoflewisville.com,Lewisville,TX,City,blocked,
+cityoffullerton.com,Fullerton,CA,City,blocked,
+cityoforange.org,Orange,CA,City,blocked,
+cityofwarren.org,Warren,MI,City,bidnet,http://www.BidNetdirect.com//city-of-warren
+cityofcarrollton.com,Carrollton,TX,City,blocked,
+northcharleston.org,North Charleston,SC,City,ionwave,https://northcharleston.ionwave.net/Login.aspx
+lakelandgov.net,Lakeland,FL,City,own page,https://www.lakelandgov.net/purchasing
+a2gov.org,Ann Arbor,MI,City,own page,https://www.a2gov.org/finance-and-administrative-services/purchasing/invitation-to-bid/
+cityofnampa.us,Nampa,ID,City,blocked,
+cityofconroe.org,Conroe,TX,City,opengov,https://procurement.opengov.com/portal/cityofconroe
+cor.net,Richardson,TX,City,blocked,
+cityoftyler.org,Tyler,TX,City,blocked,
+springfield.il.us,Springfield,IL,City,own page,https://www.springfield.il.us/Departments/OBM/OBMHome.aspx?Purchasing
+cityofsparks.us,Sparks,NV,City,no bids page found,
+cityofsantamaria.org,Santa Maria,CA,City,blocked,
+pueblo.us,Pueblo,CO,City,civicplus,https://www.pueblo.us/Bids.aspx
+cityoftracy.org,Tracy,CA,City,blocked,
+cityofinglewood.org,Inglewood,CA,City,civicplus,https://www.cityofinglewood.org/Bids.aspx
+myboca.us,Boca Raton,FL,City,no bids page found,
+dalycity.org,Daly City,CA,City,civicplus,https://www.dalycity.org/Bids.aspx
+davenportiowa.com,Davenport,IA,City,ionwave,https://davenport.ionwave.net/SourcingEvents.aspx?SourceType=1
+cosatx.us,San Angelo,TX,City,no bids page found,

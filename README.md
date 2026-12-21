@@ -11,7 +11,7 @@ Gathers open architecture and design opportunities from other websites into one 
 - `collect.py`: one function per source. To add a source, write a function that yields `item(...)` and add it to `SOURCES`.
 - `own_pages.py`: reads bid pages that cities design themselves.
 - `find_cities.py`: finds each place's bid page and platform, and writes `us_bid_pages.csv`.
-- `us_places.txt`, `us_big_cities.txt`: pages added by hand.
+- `us_places.txt`, `us_big_cities.txt`, `us_sites.txt`: pages and city websites added by hand.
 - `site/index.html`: the website.
 
 ## Run it yourself

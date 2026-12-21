@@ -1,0 +1,99 @@
+# Large cities missing from the national lists, or listed there under a dead address: website|Place, ST
+sandiego.gov|San Diego, CA
+dallascityhall.com|Dallas, TX
+fortworthtexas.gov|Fort Worth, TX
+indy.gov|Indianapolis, IN
+louisvilleky.gov|Louisville, KY
+nashville.gov|Nashville, TN
+okc.gov|Oklahoma City, OK
+ocp.dc.gov|Washington, DC
+lasvegasnevada.gov|Las Vegas, NV
+detroitmi.gov|Detroit, MI
+baltimorecity.gov|Baltimore, MD
+procurement.baltimorecity.gov|Baltimore, MD
+cabq.gov|Albuquerque, NM
+raleighnc.gov|Raleigh, NC
+cityofomaha.org|Omaha, NE
+longbeach.gov|Long Beach, CA
+bakersfieldcity.us|Bakersfield, CA
+cityoftulsa.org|Tulsa, OK
+auroragov.org|Aurora, CO
+cityofhenderson.com|Henderson, NV
+honolulu.gov|Honolulu, HI
+lexingtonky.gov|Lexington, KY
+riversideca.gov|Riverside, CA
+santa-ana.org|Santa Ana, CA
+jerseycitynj.gov|Jersey City, NJ
+muni.org|Anchorage, AK
+cityofpsl.com|Port St. Lucie, FL
+toledo.oh.gov|Toledo, OH
+cityofws.org|Winston-Salem, NC
+cityofchesapeake.net|Chesapeake, VA
+cityofboise.org|Boise, ID
+capecoral.gov|Cape Coral, FL
+my.spokanecity.org|Spokane, WA
+brla.gov|Baton Rouge, LA
+fontanaca.gov|Fontana, CA
+modestogov.com|Modesto, CA
+slc.gov|Salt Lake City, UT
+dsm.city|Des Moines, IA
+augustaga.gov|Augusta, GA
+littlerock.gov|Little Rock, AR
+columbusga.gov|Columbus, GA
+cityofvancouver.us|Vancouver, WA
+birminghamal.gov|Birmingham, AL
+ontarioca.gov|Ontario, CA
+nnva.gov|Newport News, VA
+srcity.org|Santa Rosa, CA
+eugene-or.gov|Eugene, OR
+cityofrc.us|Rancho Cucamonga, CA
+ppines.com|Pembroke Pines, FL
+ggcity.org|Garden Grove, CA
+cityofdenton.com|Denton, TX
+wycokck.org|Kansas City, KS
+maconbibb.us|Macon, GA
+hayward-ca.gov|Hayward, CA
+hollywoodfl.org|Hollywood, FL
+springfield-ma.gov|Springfield, MA
+bellevuewa.gov|Bellevue, WA
+cityofmesquite.com|Mesquite, TX
+midlandtexas.gov|Midland, TX
+miramarfl.gov|Miramar, FL
+cityoflewisville.com|Lewisville, TX
+newhavenct.gov|New Haven, CT
+cityoffullerton.com|Fullerton, CA
+cityoforange.org|Orange, CA
+wvc-ut.gov|West Valley City, UT
+cityofwarren.org|Warren, MI
+cityofcarrollton.com|Carrollton, TX
+accgov.com|Athens, GA
+northcharleston.org|North Charleston, SC
+lakelandgov.net|Lakeland, FL
+rochestermn.gov|Rochester, MN
+lafayettela.gov|Lafayette, LA
+a2gov.org|Ann Arbor, MI
+hartfordct.gov|Hartford, CT
+independencemo.gov|Independence, MO
+cityofnampa.us|Nampa, ID
+leaguecitytx.gov|League City, TX
+cityofconroe.org|Conroe, TX
+cor.net|Richardson, TX
+pompanobeachfl.gov|Pompano Beach, FL
+manchesternh.gov|Manchester, NH
+lansingmi.gov|Lansing, MI
+cityoftyler.org|Tyler, TX
+springfield.il.us|Springfield, IL
+cityofsparks.us|Sparks, NV
+cityofsantamaria.org|Santa Maria, CA
+pueblo.us|Pueblo, CO
+cityofventura.ca.gov|Ventura, CA
+georgetowntexas.gov|Georgetown, TX
+sandyspringsga.gov|Sandy Springs, GA
+lynnma.gov|Lynn, MA
+cityoftracy.org|Tracy, CA
+cityofinglewood.org|Inglewood, CA
+myboca.us|Boca Raton, FL
+fortmyers.gov|Fort Myers, FL
+dalycity.org|Daly City, CA
+davenportiowa.com|Davenport, IA
+cosatx.us|San Angelo, TX

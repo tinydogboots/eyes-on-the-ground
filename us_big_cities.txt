@@ -14,3 +14,13 @@ Minneapolis, MN|https://www.minneapolismn.gov/business-services/doing-business-w
 New York, NY (Economic Development Corp.)|https://edc.nyc/rfps
 New York, NY (Parks)|https://www.nycgovparks.org/opportunities/capital-projects/bids/bid-solicitations
 Madison, WI|https://www.cityofmadison.com/engineering/developers-contractors/request-for-proposals
+Birmingham, AL|https://www.birminghamal.gov/work/bidding-opportunities/
+Tulsa, OK|https://www.cityoftulsa.org/government/departments/finance/selling-to-the-city/bid-opportunities-and-results/
+Tulsa, OK|https://www.cityoftulsa.org/government/departments/engineering-services/construction-bids/
+Macon, GA|https://www.maconbibb.us/category/bids/
+Springfield, MA|https://www.springfield-ma.gov/finance/procurement-bids/
+Manchester, NH|https://www.manchesternh.gov/Departments/Purchasing/Bid-Opportunities-and-Results
+Springfield, IL|https://www.springfield.il.us/Departments/OBM/OBMHome.aspx?Purchasing
+Ann Arbor, MI|https://www.a2gov.org/finance-and-administrative-services/purchasing/request-for-proposals/
+Ann Arbor, MI|https://www.a2gov.org/finance-and-administrative-services/purchasing/invitation-to-bid/
+Indianapolis, IN (Housing Agency)|https://www.indyhousing.org/contracting-opportunities
