@@ -1,4 +1,4 @@
-# Open Work
+# Eyes on the Ground
 
 Gathers open architecture and design opportunities from other websites into one searchable page: calls for proposals, RFIs, private projects and competitions. Every listing links to its original notice.
 
