@@ -40,6 +40,14 @@ class OwnPages(unittest.TestCase):
         self.assertEqual(self.read('<a href="a.pdf">RFQ Library Architect</a> Due: January 8, 2025'), [])
         self.assertEqual(self.read('<nav><a href="p">Master Plan</a></nav><p>Bids due 1/8/2027</p>'), [])
 
+class Outages(unittest.TestCase):
+    def test_silent_board_keeps_its_listings(self):
+        row = lambda host, due: {"source": "boards", "org": "Town", "url": f"https://{host}/bso/x?docId=1", "deadline": due}
+        old = [row("www.commbuys.com", "2099-01-01"), row("www.commbuys.com", "2020-01-01"), row("oregonbuys.gov", "2099-01-01")]
+        c.SILENT.add("www.commbuys.com")
+        try: self.assertEqual(c.earlier("boards", old), old[:1])
+        finally: c.SILENT.clear()
+
 class Parsing(unittest.TestCase):
     def test_city_bid_page(self):
         row = lambda id, title, status, due: (f'<div class="listItemsRow bid"><span><a href="bids.aspx?bidID={id}">{title}</a></span><br> <span>RFQ for design. [<a href="x">Read on</a>]</span>'

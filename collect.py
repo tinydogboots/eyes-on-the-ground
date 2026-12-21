@@ -236,6 +236,10 @@ def places(platform):
             if r["type"] == "County" and "county" not in name.lower() and r["state"] not in ("LA", "AK"): name += " County"
             yield r["domain"], f"{name}, {r['state']}", r["url"]
 
+def earlier(name, items):
+    """Open listings from the last run whose site or board did not answer this time."""
+    return [x for x in items if x["source"] == name and is_open(x) and (x["org"] in SILENT or urllib.parse.urlsplit(x["url"]).netloc in SILENT)]
+
 SILENT = set()        # places that did not answer this time; their earlier listings are kept
 def sweep(read_one, todo):
     """Read many city sites at once, one request each. A few silent sites are normal; mostly silent is an error."""
@@ -311,8 +315,11 @@ def board(host, start=0, stop=None):
 
 def boards():
     def one(h):
-        try: return list(board(h))
-        except Exception as e: print(f"           {BOARDS[h]} board failed: {type(e).__name__}"); return None
+        for again in (True, False):
+            try: return list(board(h))
+            except Exception as e:
+                if again: time.sleep(5); continue
+                print(f"           {BOARDS[h]} board failed: {type(e).__name__}; keeping its earlier listings"); SILENT.add(h)
     with cf.ThreadPoolExecutor(8) as ex: got = list(ex.map(one, BOARDS))
     if all(g is None for g in got): raise RuntimeError("no state board answered")
     for g in got: yield from g or []
@@ -556,8 +563,8 @@ def main():
             if rows is None:      # keep the last good copy when a source is down
                 rows = [x for x in old["items"] if x["source"] == name and is_open(x)]
                 checked = before.get(name, {}).get("checked")
-            elif name in ("cities", "city_pages"):
-                rows += [x for x in old["items"] if x["source"] == name and x["org"] in SILENT and is_open(x)]
+            elif name in ("cities", "city_pages", "boards"):
+                rows += earlier(name, old["items"])
             items += rows
             status[name] = dict(state=state, note=note, checked=checked)
             print(f"{name:11}{state:8}{len(rows):5} listings {secs:5.0f}s  {note}")
