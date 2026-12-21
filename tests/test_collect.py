@@ -25,6 +25,9 @@ class OwnPages(unittest.TestCase):
         self.assertEqual(self.read('<a href="a.pdf">RFQ Library Architectural Services</a> Due: January 8, 2027'), [("RFQ Library Architectural Services", "2027-01-08")])
         self.assertEqual(self.read('<tr><td>City Hall Interior Design</td><td>Posted 12/21/2026</td><td>01/15/2027</td></tr>'), [("City Hall Interior Design", "2027-01-15")])
         self.assertEqual(self.read('<p>REQUEST FOR PROPOSALS FOR ARCHITECTURAL SERVICES</p><p>Proposals must be received by 1/12/27.</p>'), [("REQUEST FOR PROPOSALS FOR ARCHITECTURAL SERVICES", "2027-01-12")])
+    def test_file_sizes_and_repeats(self):
+        page = "".join(f"<li>RFP 27-93 2050 Community Comprehensive Plan Request{x}</li><li>Due: February 2, 2027</li>" for x in (" , 96KB pdf", " for Proposals Full Solicitation , 793KB pdf"))
+        self.assertEqual(self.read(page), [("RFP 27-93 2050 Community Comprehensive Plan Request", "2027-02-02")])
     def test_not_opportunities(self):
         self.assertEqual(self.read('<a href="b">Architectural Review Board</a> Meeting January 8, 2027'), [])
         self.assertEqual(self.read('<a href="a.pdf">RFQ Library Architect</a> Due: January 8, 2025'), [])

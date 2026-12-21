@@ -45,19 +45,19 @@ def read(url, page, fits, today):
         if not due or not CALL.search(context + " " + before[-160:] + " " + url): continue
         title = tidy(title)
         key = re.sub(r"\W+", "", title.lower())
-        if any(key in k or k in key for k in seen): continue
+        if any(key in k or k in key or key[:36] == k[:36] for k in seen): continue
         seen.add(key)
         yield up.urljoin(url, html.unescape(m[1].strip()).replace(" ", "%20")), title, due.isoformat(), after
 
     # Some cities post the notice as plain text with no link of its own.
     lines = [clean(x) for x in re.split(r"</?(?:p|div|li|tr|td|th|h[1-6]|br|section|article|ul|table)\b[^>]*>", page, flags=re.I)]
     lines = [x for x in lines if x]
-    for i, title in enumerate(lines):
-        if not 14 < len(title) <= 220 or DONE.search(title) or not fits(title): continue
+    for i, title in enumerate(map(tidy, lines)):
+        if not 14 < len(title) <= 220 or DONE.search(title) or not fits(title) or re.search(r"\b(for|of|the|and|to)$", title, re.I): continue
         after = " ".join(lines[i + 1:i + 6])[:600]
         if not CALL.search(f"{title} {after} {url}"): continue
         due = due_date(title + " " + after, today)
         key = re.sub(r"\W+", "", title.lower())
-        if due and not any(key in k or k in key for k in seen):
+        if due and not any(key in k or k in key or key[:36] == k[:36] for k in seen):
             seen.add(key)
             yield url, title, due.isoformat(), after
