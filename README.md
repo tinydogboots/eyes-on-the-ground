@@ -1,0 +1,24 @@
+# Open Work
+
+Gathers open architecture and design opportunities from other websites into one searchable page: calls for proposals, RFIs, private projects and competitions. Every listing links to its original notice.
+
+## How it stays current
+- **Every hour**, GitHub runs `collect.py hourly` and republishes the site. Every sixth hour it also reads SAM.gov and all US city and county bid pages.
+- **Every month**, `find_cities.py` rescans about 19,400 US city and county websites for new or moved bid pages.
+- An open page looks for new listings every five minutes. Closed listings drop off by themselves.
+
+## Files
+- `collect.py`: one function per source. To add a source, write a function that yields `item(...)` and add it to `SOURCES`.
+- `own_pages.py`: reads bid pages that cities design themselves.
+- `find_cities.py`: finds each place's bid page and platform, and writes `us_bid_pages.csv`.
+- `us_places.txt`, `us_big_cities.txt`: pages added by hand.
+- `site/index.html`: the website.
+
+## Run it yourself
+Needs Python 3.9 or later and nothing else.
+
+    python3 collect.py
+    python3 -m http.server 4173 --directory site
+    python3 tests/test_collect.py
+
+Sites that ask automated readers to stay out, or that require a login, are not read.

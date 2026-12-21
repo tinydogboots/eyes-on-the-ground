@@ -1,0 +1,29 @@
+name: Find city bid pages
+on:
+  schedule:
+    - cron: "40 5 2 * *"      # monthly: cities move and add bid pages
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          mv us_bid_pages.csv before.csv
+          python3 find_cities.py
+          python3 find_cities.py deep
+          # keep the old list if this run found far fewer pages than last time
+          python3 - <<'PY'
+          import csv, shutil
+          n = lambda f: sum(bool(r["url"]) for r in csv.DictReader(open(f)))
+          print("before", n("before.csv"), "now", n("us_bid_pages.csv"))
+          if n("us_bid_pages.csv") < 0.8 * n("before.csv"): shutil.copy("before.csv", "us_bid_pages.csv")
+          PY
+          rm before.csv
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add us_bid_pages.csv && (git diff --cached --quiet || (git commit -m "Refresh the list of city bid pages" && git push))

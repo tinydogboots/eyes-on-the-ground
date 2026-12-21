@@ -1,0 +1,32 @@
+name: Update listings
+on:
+  schedule:
+    - cron: "17 * * * *"      # hourly; every sixth hour also sweeps all US cities
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Start from the listings already online
+        run: curl -fsSL "${{ steps.pages.outputs.base_url }}/listings.js" -o site/listings.js || rm -f site/listings.js
+      - name: Collect
+        run: |
+          if [ "${{ github.event_name }}" = schedule ] && [ -s site/listings.js ] && [ $((10#$(date -u +%H) % 6)) -ne 0 ]
+          then python3 collect.py hourly
+          else python3 collect.py
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - uses: actions/deploy-pages@v4
+        id: deploy

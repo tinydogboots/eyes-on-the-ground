@@ -1,0 +1,16 @@
+# Large cities whose bids page the scanner cannot find by itself: Place, ST|address
+Boston, MA|https://www.boston.gov/bid-listings
+San Antonio, TX|https://webapp1.sanantonio.gov/BidContractOpps/Default.aspx
+Austin, TX|https://financeonline.austintexas.gov/afo/account_services/solicitation/solicitations.cfm
+Tampa, FL|https://www.tampa.gov/contract-administration/programs/architectural-engineering-construction-and-related-rfqs
+Worcester, MA|https://www.worcesterma.gov/finance/purchasing-bids/bids/open-bids
+Somerville, MA|https://www.somervillema.gov/departments/finance/purchasing/bids
+St. Louis, MO|https://www.stlouis-mo.gov/government/procurement/
+Portland, OR|https://www.portland.gov/business-opportunities
+Denver, CO|https://denvergov.org/Business/Contract-Administration/Bids
+Seattle, WA|https://consultants.seattle.gov/category/bids-proposals/
+El Paso, TX|https://www.elpasotexas.gov/capital-improvement/solicitation/
+Minneapolis, MN|https://www.minneapolismn.gov/business-services/doing-business-with-the-city/bids-rfps/
+New York, NY (Economic Development Corp.)|https://edc.nyc/rfps
+New York, NY (Parks)|https://www.nycgovparks.org/opportunities/capital-projects/bids/bid-solicitations
+Madison, WI|https://www.cityofmadison.com/engineering/developers-contractors/request-for-proposals

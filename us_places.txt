@@ -1,0 +1,94 @@
+# US cities and counties whose bids are read from https://www.<site>/Bids.aspx
+# To add one, open that address in a browser; if a bid list appears, add a line here.
+norwalkct.gov|Norwalk, CT
+burlingtonvt.gov|Burlington, VT
+savannahga.gov|Savannah, GA
+galvestontx.gov|Galveston, TX
+sanmarcostx.gov|San Marcos, TX
+killeentexas.gov|Killeen, TX
+longviewtexas.gov|Longview, TX
+mansfieldtexas.gov|Mansfield, TX
+friscotexas.gov|Frisco, TX
+princetontx.gov|Princeton, TX
+hallandalebeachfl.gov|Hallandale Beach, FL
+deltonafl.gov|Deltona, FL
+ocoee.org|Ocoee, FL
+mywinterhaven.com|Winter Haven, FL
+jupiter.fl.us|Jupiter, FL
+citystaug.com|St. Augustine, FL
+brookhavenga.gov|Brookhaven, GA
+hallcounty.org|Hall County, GA
+accgov.com|Athens-Clarke County, GA
+jacksonvillenc.gov|Jacksonville, NC
+apexnc.org|Apex, NC
+greenvillesc.gov|Greenville, SC
+tompsc.com|Mount Pleasant, SC
+charlottesville.gov|Charlottesville, VA
+spotsylvania.va.us|Spotsylvania County, VA
+annapolis.gov|Annapolis, MD
+princetonnj.gov|Princeton, NJ
+cityofwhiteplains.com|White Plains, NY
+cityofithaca.org|Ithaca, NY
+greenwichct.gov|Greenwich, CT
+middletownct.gov|Middletown, CT
+bristolct.gov|Bristol, CT
+plymouth-ma.gov|Plymouth, MA
+framinghamma.gov|Framingham, MA
+natickma.gov|Natick, MA
+needhamma.gov|Needham, MA
+wellesleyma.gov|Wellesley, MA
+concordma.gov|Concord, MA
+lowellma.gov|Lowell, MA
+salemma.gov|Salem, MA
+beverlyma.gov|Beverly, MA
+concordnh.gov|Concord, NH
+nashuanh.gov|Nashua, NH
+bangormaine.gov|Bangor, ME
+lewistonmaine.gov|Lewiston, ME
+gahanna.gov|Gahanna, OH
+shakeronline.com|Shaker Heights, OH
+carmel.in.gov|Carmel, IN
+naperville.il.us|Naperville, IL
+skokie.org|Skokie, IL
+peoriagov.org|Peoria, IL
+rockfordil.gov|Rockford, IL
+eauclairewi.gov|Eau Claire, WI
+greenbaywi.gov|Green Bay, WI
+ankenyiowa.gov|Ankeny, IA
+cityofdubuque.org|Dubuque, IA
+stcharlescitymo.gov|St. Charles, MO
+springfieldmo.gov|Springfield, MO
+joplinmo.org|Joplin, MO
+manhattanks.gov|Manhattan, KS
+bismarcknd.gov|Bismarck, ND
+edmondok.gov|Edmond, OK
+stillwaterok.gov|Stillwater, OK
+rogersar.gov|Rogers, AR
+bentonvillear.com|Bentonville, AR
+hooveralabama.gov|Hoover, AL
+westminsterco.gov|Westminster, CO
+brightonco.gov|Brighton, CO
+broomfield.org|Broomfield, CO
+steamboatsprings.net|Steamboat Springs, CO
+gjcity.org|Grand Junction, CO
+rrnm.gov|Rio Rancho, NM
+billingsmt.gov|Billings, MT
+ashland.or.us|Ashland, OR
+redmond.gov|Redmond, WA
+go2kennewick.com|Kennewick, WA
+dublin.ca.gov|Dublin, CA
+elcerrito.gov|El Cerrito, CA
+cityofnapa.org|Napa, CA
+cityofsanmateo.org|San Mateo, CA
+campbellca.gov|Campbell, CA
+losgatosca.gov|Los Gatos, CA
+cityofwatsonville.org|Watsonville, CA
+chinohills.org|Chino Hills, CA
+murrietaca.gov|Murrieta, CA
+temeculaca.gov|Temecula, CA
+tustinca.org|Tustin, CA
+escondido.gov|Escondido, CA
+rollingwoodtx.gov|Rollingwood, TX
+duncanvilletx.gov|Duncanville, TX
+tomballtx.gov|Tomball, TX
+uptonma.gov|Upton, MA

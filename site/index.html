@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Work: architecture and design opportunities</title>
+<meta name="description" content="Open calls for proposals, RFIs, private projects and competitions in architecture and design, gathered from public sources.">
+<style>
+:root{--sign:#ffc917;--ink:#17191c;--mute:#5d636b;--line:#d9dcdf;--page:#fff;--field:#f2f3f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1463d8;outline-offset:2px}
+.top{background:var(--sign)}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-top:20px}
+.brand b{font-size:20px;letter-spacing:-.01em}.brand span{font-size:14px}
+h1{font-size:clamp(34px,5.4vw,64px);line-height:1.02;letter-spacing:-.035em;margin:44px 0 28px;max-width:17ch;text-wrap:balance}
+.search{display:flex;background:#fff;border:2px solid var(--ink)}
+.search input{flex:1;min-width:0;border:0;background:none;padding:15px 18px;font-size:18px}
+nav{display:flex;gap:4px;margin-top:28px;overflow-x:auto;scrollbar-width:none;padding:3px 3px 0}
+nav button{border:0;background:none;padding:13px 18px;white-space:nowrap;font-weight:600;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--ink);color:#fff}
+nav i{font-style:normal;font-weight:400;margin-left:7px;font-variant-numeric:tabular-nums}
+.filters{display:flex;flex-wrap:wrap;gap:10px;padding:20px 0;align-items:center}
+.filters select,.filters button,.more{background:var(--field);border:1px solid transparent;border-radius:0;height:42px;padding:0 12px;cursor:pointer;max-width:100%}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+#count{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums}
+ol{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+li{display:grid;grid-template-columns:104px minmax(0,1fr) 210px 44px;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.due{font-size:14px;color:var(--mute);line-height:1.25}
+.due strong{display:block;font-size:38px;line-height:1;letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:5px}
+.soon strong{background:var(--sign);width:max-content;padding:3px 8px;margin:-3px 0 5px -8px}
+.due .none{font-size:18px;letter-spacing:-.01em;line-height:1.15}
+h2{font-size:19px;line-height:1.25;margin:0 0 4px;letter-spacing:-.01em;overflow-wrap:anywhere}
+h2 a{color:inherit;text-decoration:none}h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.org{margin:0;font-size:15px}.sum{margin:8px 0 0;color:var(--mute);font-size:15px;max-width:68ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:14px;color:var(--mute)}.meta b{display:block;color:var(--ink)}.meta em{float:right;font-style:normal;font-weight:600;color:var(--ink);background:var(--sign);padding:0 6px}
+.save{width:44px;height:44px;border:0;background:none;cursor:pointer;padding:10px;margin-top:-8px}
+.save svg{display:block;width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2}.save[aria-pressed=true] svg{fill:var(--sign)}
+.empty{padding:56px 0;font-size:18px}.empty button,.link{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.more{display:block;margin:28px auto;padding:0 26px;font-weight:600}
+footer{background:var(--field);margin-top:64px;padding:40px 0 48px}
+footer h3{font-size:22px;margin:0 0 6px;letter-spacing:-.015em}footer p{max-width:68ch;margin:0 0 22px;color:var(--mute)}
+.src{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px}
+.src div{border-top:1px solid #c6cacf;padding:11px 0;font-size:15px}.src a{color:inherit;font-weight:600}.src small{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.wrap{padding:0 16px}h1{margin:30px 0 22px}.brand span{display:none}
+li{grid-template-columns:72px minmax(0,1fr) 44px;gap:8px 14px}.due strong{font-size:24px}.due .none{font-size:15px}.meta{grid-column:2;grid-row:2}.meta b{display:inline}.save{grid-column:3;grid-row:1}
+.filters select{flex:1 1 calc(50% - 5px);width:calc(50% - 5px);min-width:0}#count{width:100%;margin:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><b>Open Work</b><span id="updated"></span></div>
+  <h1>Architecture and design work, open now.</h1>
+  <label class="search"><input id="q" type="search" placeholder="Search by project, client or place" aria-label="Search listings"></label>
+  <nav id="kinds" aria-label="Type of opportunity"></nav>
+</div></header>
+<main class="wrap">
+  <div class="filters">
+    <select id="field" aria-label="Discipline"></select><select id="region" aria-label="Region"></select>
+    <select id="source" aria-label="Source"></select>
+    <select id="due" aria-label="Deadline"><option value="">Any deadline</option><option value="7">Due within 7 days</option><option value="30">Due within 30 days</option><option value="later">More than 30 days left</option><option value="none">No date given</option></select>
+    <select id="sort" aria-label="Sort"><option value="">Soonest deadline</option><option value="new">Newest first</option></select>
+    <button id="saved" aria-pressed="false">Saved</button><span id="count" role="status"></span>
+  </div>
+  <ol id="list"></ol><div id="after"></div>
+</main>
+<footer><div class="wrap"><h3>Where listings come from</h3>
+<p>Each listing links to its original notice. Dates and types are read automatically, so check the original before you respond.</p>
+<div class="src" id="sources"></div></div></footer>
+<script src="listings.js"></script>
+<script>
+let D,names,items;const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const KINDS=[["","Everything"],["rfp","Calls for proposals"],["rfi","RFIs & early notices"],["private","Private clients"],["competition","Competitions"]];
+const left=d=>{const t=new Date();t.setHours(0,0,0,0);return d?Math.round((new Date(d+"T00:00")-t)/864e5):null},nice=d=>new Date(d+"T00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+function take(){D=window.LISTINGS||{items:[],sources:[]};names=Object.fromEntries(D.sources.map(s=>[s.id,s.name]));
+ items=D.items.map(x=>({...x,left:left(x.deadline),fresh:x.seen&&Date.now()-new Date(x.seen)<1728e5,hay:[x.title,x.org,x.place,x.summary,x.label,x.fields.join(" ")].join(" ").toLowerCase()})).filter(x=>x.left===null||x.left>=0)}
+take();
+const IDS=["q","field","region","source","due","sort"];let kind="",onlySaved=false,shown=40,saved;
+try{saved=new Set(JSON.parse(localStorage.saved||"[]"))}catch{saved=new Set()}
+const uniq=k=>[...new Set(items.flatMap(x=>x[k]))].sort(),fill=(id,all,v,n=x=>x)=>$(id).innerHTML=`<option value="">${all}</option>`+v.map(x=>`<option value="${esc(x)}">${esc(n(x))}</option>`).join("");
+function menus(){const keep=["field","region","source"].map(k=>[k,$(k).value]);fill("field","All disciplines",uniq("fields"));fill("region","Worldwide",uniq("region").sort((a,b)=>(b==="United States")-(a==="United States")),x=>x==="United States"?"US + international competitions":x==="International"?"International competitions":x);fill("source","All sources",uniq("source"),x=>names[x]);keep.forEach(([k,v])=>$(k).value=v)}
+menus();
+const url=new URLSearchParams(location.hash.slice(1));IDS.forEach(i=>{if(url.get(i))$(i).value=url.get(i)});kind=url.get("kind")||"";
+const HOME="United States";$("region").value=url.get("region")==="all"?"":url.get("region")||HOME;
+function matches(){const v=Object.fromEntries(IDS.map(i=>[i,$(i).value])),w=v.q.toLowerCase().split(/\s+/).filter(Boolean);
+ return items.filter(x=>w.every(t=>x.hay.includes(t))&&(!v.field||x.fields.includes(v.field))&&(!v.region||x.region===v.region||(v.region===HOME&&x.region==="International"))&&(!v.source||x.source===v.source)&&(!onlySaved||saved.has(x.id))&&
+ (!v.due||(v.due==="none"?x.left===null:x.left!==null&&(v.due==="later"?x.left>30:x.left<=+v.due))))}
+function row(x){const n=x.left,due=n===null?`<strong class="none">See notice</strong>no date given`:`<strong>${n||"Today"}</strong>${n?(n===1?"day left":"days left")+"<br>":""}${nice(x.deadline)}`;
+ return `<li><div class="due ${n!==null&&n<=7?"soon":""}">${due}</div><div><h2><a href="${esc(/^https?:/.test(x.url)?x.url:"#")}" target="_blank" rel="noopener">${esc(x.title)}</a></h2><p class="org">${esc([x.org,x.place].filter(Boolean).join(", "))}</p>${x.summary?`<p class="sum">${esc(x.summary)}</p>`:""}</div>
+ <div class="meta">${x.fresh?`<em>New</em>`:""}<b>${esc(x.label)}</b> ${esc(x.fields.join(", "))}${x.budget?`<br>${esc(x.budget)}`:""}<br>${esc(names[x.source])}</div>
+ <button class="save" data-id="${esc(x.id)}" aria-pressed="${saved.has(x.id)}" aria-label="Save ${esc(x.title)}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button></li>`}
+function draw(){const all=matches(),r=all.filter(x=>!kind||x.kind===kind);
+ r.sort($("sort").value==="new"?(a,b)=>(b.seen||b.posted||"").localeCompare(a.seen||a.posted||""):(a,b)=>(a.left??1e6)-(b.left??1e6));
+ $("kinds").innerHTML=KINDS.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===kind}">${l}<i>${all.filter(x=>!k||x.kind===k).length.toLocaleString()}</i></button>`).join("");
+ $("count").textContent=r.length.toLocaleString()+(r.length===1?" listing":" listings");$("list").innerHTML=r.slice(0,shown).map(row).join("");$("list").hidden=!r.length;
+ $("after").innerHTML=r.length?(r.length>shown?`<button class="more" data-more>Show more</button>`:""):`<div class="empty">${onlySaved&&!saved.size?"You haven’t saved any listings yet. Use the bookmark beside a listing to keep it here.":"No open listings match these filters."} <button data-clear>Clear filters</button></div>`;
+ const h=new URLSearchParams();IDS.forEach(i=>i!=="region"&&$(i).value&&h.set(i,$(i).value));if($("region").value!==HOME)h.set("region",$("region").value||"all");kind&&h.set("kind",kind);history.replaceState(null,"",h+""?"#"+h:location.pathname+location.search)}
+const reset=()=>{shown=40;draw()};IDS.forEach(i=>$(i).addEventListener("input",reset));
+$("saved").onclick=e=>{onlySaved=!onlySaved;e.target.setAttribute("aria-pressed",onlySaved);reset()};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if("k"in b.dataset){kind=b.dataset.k;reset();$("kinds").querySelector("[aria-pressed=true]").focus()}
+ else if(b.dataset.id){const i=b.dataset.id;saved.has(i)?saved.delete(i):saved.add(i);try{localStorage.saved=JSON.stringify([...saved])}catch{}b.setAttribute("aria-pressed",saved.has(i));if(onlySaved)draw()}
+ else if("more"in b.dataset){shown+=40;draw()}
+ else if("clear"in b.dataset){IDS.forEach(i=>$(i).value="");$("region").value=HOME;kind="";onlySaved=false;$("saved").setAttribute("aria-pressed",false);reset()}});
+function about(){$("updated").textContent=D.updated?"Updated "+new Date(D.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+$("sources").innerHTML=D.sources.map(s=>`<div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a><small>${s.state==="off"?"Not connected yet: "+esc(s.note):s.state==="failed"?`Couldn’t refresh; showing ${s.count} from the last good check`:s.count+(s.count===1?" open listing":" open listings")}</small></div>`).join("");}
+about();draw();
+// Look for fresh listings every few minutes, and when the reader comes back to this tab.
+let asked=Date.now();
+function refresh(){if(Date.now()-asked<6e4)return;asked=Date.now();const s=document.createElement("script"),was=D.updated;s.src="listings.js?"+asked;
+ s.onload=()=>{s.remove();if(window.LISTINGS.updated!==was){take();menus();about();draw()}};s.onerror=()=>s.remove();document.head.append(s)}
+setInterval(refresh,3e5);document.addEventListener("visibilitychange",()=>document.hidden||refresh());
+</script>
+</body>
+</html>
