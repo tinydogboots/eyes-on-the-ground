@@ -2,3 +2,5 @@ __pycache__/
 .DS_Store
 site/listings.js
 *.tmp
+site/headlines.json
+notices.json

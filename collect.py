@@ -10,7 +10,7 @@ import urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-import own_pages
+import geography, own_pages
 
 OUT = Path(__file__).resolve().parent / "site" / "listings.js"
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -47,8 +47,14 @@ def fetch(url, params=None, body=None, tries=3, timeout=40):
 def fetch_json(*a, **k):
     return json.loads(fetch(*a, **k))
 
+def mend(s):
+    """Undo text that was encoded twice, such as "â€“" for a dash."""
+    if "â€" not in s and "Ã" not in s: return s
+    try: return s.encode("cp1252").decode("utf-8")
+    except UnicodeError: return s.replace("â€“", "–").replace("â€”", "—").replace("â€™", "’").replace("â€œ", "“")
+
 def text(s):
-    s = re.sub(r"<[^>]+>", " ", html.unescape(s or ""))
+    s = re.sub(r"<[^>]+>", " ", html.unescape(mend(s or "")))
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
 
 def scrub(s):
@@ -85,27 +91,36 @@ def prose_deadline(s):
 # ---------- is it design work? ----------
 NOT_DESIGN = re.compile(r"(graphic|web|website|instructional|curriculum|learning|benefits?) design|(naval|space|warfighter|training infrastructure|digital|solutions?|software|enterprise|data|cloud|systems?|security|IT|network|technical|technology|information|business|logistics|platform|application) architect\w*|landfill|design[- ]build (of|for)?.{0,20}(sewer|pipeline)", re.I)
 PLACE = r"(building|facilit(y|ies)|schools?|library|(city|town|village) hall|(fire|police) station|(community|senior|recreation|civic|visitor) cent(er|re)|museum|hospital|courthouse|housing|gymnasium|headquarters|academy)"
-BRAND = "Branding & brand strategy"
-TITLE = {
-    "Architecture": r"(?<!brand )\barchitect(s|ural|ure)?\b|\bA ?[/&] ?E\b|building design|design[- ]build|feasibility stud(y|ies).{0,40}(building|facility|centre|center|museum|library|school)|(building|facility|museum|library|school|housing|hospital).{0,40}(design services|feasibility study|master ?plan)|(schematic|concept) design|\bdesigner services|\bdesign (and engineering )?(services|consultant|team)\b.{0,60}\b" + PLACE + r"\b|\b" + PLACE + r"\b.{0,60}\bdesign(er)? services",
-    "Interiors": r"interior (design|architect|fit)|space planning|\bFF&E\b|workplace design",
-    "Landscape & urban": r"landscape (architect|design)|urban design|master ?plan|streetscape|public realm|(park|plaza|playground|waterfront).{0,30}design|comprehensive plan|urban planning|town planning",
-    "Signage & exhibits": r"wayfinding|way-finding|signage|environmental graphic|exhibit(ion)?s? design|exhibition stand|exhibition RFP|interpretive (design|plan)",
-    BRAND: r"(?<!cattle )(?<!livestock )\bbranding\b(?! irons?)|\bre-?brand(ing)?\b|\bbrand[- ](strateg\w+|identity|development|design|guidelines|refresh|positioning|architecture|audit|creation|research|agency|standards|campaign|management)\b|\b(city|town|county|community|destination|place|corporate|municipal|downtown|tourism) brand\b(?! name)|\b(visual|corporate|brand) identity\b|\blogo (design|development|redesign)",
+ARCH, INSIDE, URBAN, MASTER, SIGNS, WAYS, BRANDING, STRATEGY, ART, EXHIBIT, GRAPHICS = CATEGORIES = [
+    "Architecture", "Interiors", "Urban Planning", "Master Planning", "Signage", "Wayfinding", "Branding", "Brand Strategy", "Public Art",
+    "Exhibition", "Environmental Graphics"]
+TITLE = {      # most specific first: the first one found in a title colors the card
+    ART: r"\bpublic art(work|ist)?s?\b|\bmurals?\b|\bsculptures?\b|\bart in (architecture|public|transit)|\bart(work)? (commission|installation)s?\b|\bart[- ]in[- ]architecture|call (for|to) artists?\b|\bartists? (call|selection|services|commission|wanted|needed)|percent[- ]for[- ](the[- ])?arts?\b|Kunst[- ]am[- ]Bau|1 ?% (artistique|culturel)|commande artistique|konstnärlig gestaltning",
+    WAYS: r"wayfinding|way-finding",
+    SIGNS: r"signage|\bsign (design|program|system|standards|replacement|fabrication)|\b(gateway|entry|monument|park|street) signs?\b",
+    GRAPHICS: r"environmental (graphic|branding)",
+    EXHIBIT: r"exhibit(ion)?s? (design|fabrication|development)|exhibition (stand|RFP)|interpretive (design|plan|exhibit|panel|cent)|museum exhibit",
+    STRATEGY: r"\bbrand[- ](strateg\w+|positioning|architecture|audit|research|management|campaign)\b|\bbrand(ing)?,? (and|&) (marketing )?strateg\w+|\bbranding strateg\w+",
+    BRANDING: r"(?<!cattle )(?<!livestock )(?<!environmental )\bbranding\b(?! irons?)(?! strateg)|\bre-?brand(ing)?\b|\bbrand[- ](identity|development|design|guidelines|refresh|creation|agency|standards)\b|\b(city|town|county|community|destination|place|corporate|municipal|downtown|tourism) brand\b(?! name)|\b(visual|corporate|brand) identity\b|\blogo (design|development|redesign)",
+    INSIDE: r"interior (design|architect|fit)|space planning|\bFF&E\b|workplace design",
+    MASTER: r"master ?plan",
+    URBAN: r"landscape (architect|design)|urban design|streetscape|public realm|(park|plaza|playground|waterfront).{0,30}design|comprehensive plan|urban planning|town planning",
+    ARCH: r"(?<!brand )(?<!landscape )(?<!art in )(?<!art-in-)\barchitect(s|ural|ure)?\b|\bA ?[/&] ?E\b|building design|design[- ]build|feasibility stud(y|ies).{0,40}(building|facility|centre|center|museum|library|school)|(building|facility|museum|library|school|housing|hospital).{0,40}(design services|feasibility study|master ?plan)|(schematic|concept) design|\bdesigner services|\bdesign (and engineering )?(services|consultant|team)\b.{0,60}\b" + PLACE + r"\b|\b" + PLACE + r"\b.{0,60}\bdesign(er)? services",
 }
 BODY = {
-    "Architecture": r"architectural (and|&) engineering|architectural (design|services|consult)|architect[- ]led|registered architect|licensed architect|architecture firm",
-    "Interiors": r"interior design(er)? (services|firm|consult)",
-    "Landscape & urban": r"landscape architect|urban design (services|firm|consult)",
-    "Signage & exhibits": r"wayfinding|environmental graphic design|exhibition design",
-    BRAND: r"\bbrand (strategy|identity|development)\b|\bbranding (services|firm|agency|consult\w*|strategy|campaign)|\brebranding\b",
+    ARCH: r"architectural (and|&) engineering|architectural (design|services|consult)|architect[- ]led|registered architect|licensed architect|architecture firm",
+    INSIDE: r"interior design(er)? (services|firm|consult)",
+    URBAN: r"landscape architect|urban design (services|firm|consult)",
+    WAYS: r"wayfinding",
+    GRAPHICS: r"environmental graphic design",
+    EXHIBIT: r"exhibition design",
+    ART: r"\bpublic art(work)?\b.{0,60}\b(commission|artist|install)|\b(commission|seek\w*|invit\w+) .{0,40}\b(artists?|muralists?|sculptors?)\b",
+    STRATEGY: r"\bbrand strategy\b|\bbranding strategy\b",
+    BRANDING: r"\bbrand (identity|development)\b|\bbranding (services|firm|agency|consult\w*|campaign)|\brebranding\b",
 }
 TITLE = {k: re.compile(v, re.I) for k, v in TITLE.items()}
 BODY = {k: re.compile(v, re.I) for k, v in BODY.items()}
-CPV = [("71222", "Landscape & urban"), ("7142", "Landscape & urban"), ("714", "Landscape & urban"),
-       ("7993200", "Interiors"), ("79932", "Interiors"), 
-       ("71200", "Architecture"), ("7121", "Architecture"), ("7122", "Architecture"),
-       ("7123", "Architecture"), ("7124", "Architecture")]
+CPV = [("71222", URBAN), ("714", URBAN), ("79932", INSIDE), ("71200", ARCH), ("7121", ARCH), ("7122", ARCH), ("7123", ARCH), ("7124", ARCH)]
 
 BUILD = re.compile(r"design[- ]build(ing)?( \(DB\))?", re.I)
 PLANT = re.compile(r"chiller|HVAC|DDC|boiler|fire alarm|capacitor|ferry|vessel|water (project|main)|sewer|pipeline|MRI|substation|runway|paving|bridge|elevator|storm ?(water|drain)|wastewater|drainage|traffic signal|state r(ou)?te|route \d|connector|highway|roadway|utility", re.I)
@@ -121,17 +136,42 @@ def disciplines(title, body="", cpvs=()):
             found.append(hit)
     return found
 
+def in_order(title, fields):
+    """The category that colors the card comes first: the most specific one named in the title."""
+    first = [d for d, r in TITLE.items() if d in fields and r.search(title)]
+    return first + [d for d in CATEGORIES if d in fields and d not in first]
+
+def resort(x):
+    """Sort a listing kept from before the categories changed."""
+    if x["fields"] and set(x["fields"]) <= set(CATEGORIES) and (ART in x["fields"] or not TITLE[ART].search(x["title"])): return x
+    was = {"Landscape & urban": URBAN, "Urban planning, masterplanning": URBAN, "Signage & exhibits": SIGNS, "Signage, wayfinding": SIGNS, "Public art": ART,
+           "Branding & brand strategy": BRANDING, "Brand strategy": STRATEGY, "Exhibition, environmental graphics": EXHIBIT, **{k: k for k in CATEGORIES}}
+    x["fields"] = in_order(x["title"], disciplines(x["title"], x["summary"]) or [was[f] for f in x["fields"] if f in was])
+    return x
+
 def kind_of(label):
     if re.search(r"competition|contest|award", label, re.I): return "competition"
     if re.search(r"information|\bRFI\b|interest\b(?!.*expression)|sources sought|early|planning|pre-?solicit|prior", label, re.I) \
             and not re.search(r"expressions? of interest", label, re.I): return "rfi"
     return "rfp"
 
+DETAIL = {}      # longer notice text for the headline writer; not published
 def item(source, id, title, url, org="", place="", region="", label="", kind=None, posted=None,
-         deadline=None, summary="", budget="", fields=()):
+         deadline=None, summary="", budget="", fields=(), usd=None):
+    DETAIL[f"{source}:{id}"] = short(summary, 1500)
     return dict(id=f"{source}:{id}", source=source, title=short(title, 180), url=url, org=text(org), place=text(place),
                 region=region, label=label, kind=kind or kind_of(label), posted=posted, deadline=deadline,
-                summary=short(summary), budget=budget, fields=list(fields))
+                summary=short(summary), budget=budget, usd=usd, fields=in_order(title, fields))
+
+MINIMUM = 3000      # US dollars; nothing that may pay less is shown
+RATES = {"USD": 1, "GBP": 1.25, "EUR": 1.05, "CAD": .7}      # rough, only to compare with the minimum
+def dollars(v):
+    return float(v["amount"]) * RATES[v["currency"]] if v and v.get("amount") and v.get("currency") in RATES else None
+
+def pays(x):
+    """Public notices rarely state a budget, so those stay. Private jobs must state one that is high enough."""
+    if x.get("usd") is None: return x["source"] != "freelancer"
+    return x["usd"] >= MINIMUM
 
 def money(v):
     return f"{v.get('currency', '')} {float(v['amount']):,.0f}".strip() if v and v.get("amount") else ""
@@ -179,7 +219,7 @@ def apa():
         yield item("apa", m[2], title, "https://www.planning.org" + m[1], org[1] if org else "",
                    rest[0].replace(" ,", ",") if rest else "", "United States", "RFP / RFQ",
                    deadline=as_date(due) if due else None, summary=rest[-1] if len(rest) > 1 else "",
-                   fields=f or ["Landscape & urban"])
+                   fields=f or [URBAN])
 
 def either(line):
     """The federal file mixes two text encodings."""
@@ -197,7 +237,7 @@ def sam():
             if r["Active"] != "Yes" or not due or due < str(TODAY) or r["Type"] in ("Award Notice", "Justification", "Sale of Surplus Property"):
                 continue
             title = re.sub(r"^[A-Z0-9]{1,4}--\s*", "", r["Title"])
-            f = {"541310": ["Architecture"], "541320": ["Landscape & urban"], "541410": ["Interiors"]}.get(r["NaicsCode"]) or disciplines(title)
+            f = disciplines(title) or {"541310": [ARCH], "541320": [URBAN], "541410": [INSIDE]}.get(r["NaicsCode"])
             key = r["Sol#"].strip() or r["NoticeId"]
             if f and (key not in latest or latest[key][0]["PostedDate"] < r["PostedDate"]):   # amendments repeat the notice
                 latest[key] = (r, title, f, due)
@@ -431,7 +471,7 @@ def ocds(source, first, link):
             place = area[0] if area and not re.match(r"UK[A-Z]?\d*$", area[0]) else "United Kingdom"
             yield item(source, r["ocid"], title, link(r), buyer, place, "United Kingdom",
                        "Early engagement" if early else "Tender", "rfi" if early else "rfp",
-                       day(r.get("date")), day(end), body, money(t.get("value")), f)
+                       day(r.get("date")), day(end), body, money(t.get("value")), f, dollars(t.get("value")))
         url = (d.get("links") or {}).get("next")
 
 def uk_cf():
@@ -462,7 +502,7 @@ def ted():
     page = 1
     while page <= 12:
         d = fetch_json("https://api.ted.europa.eu/v3/notices/search", body={
-            "query": f"(classification-cpv IN ({codes}) OR notice-title IN (branding rebranding \"brand strategy\" \"brand identity\" \"visual identity\")) AND publication-date>={TODAY - dt.timedelta(60):%Y%m%d} "
+            "query": f"(classification-cpv IN ({codes}) OR notice-title IN (branding rebranding \"brand strategy\" \"brand identity\" \"visual identity\" \"public art\" \"Kunst am Bau\" wayfinding)) AND publication-date>={TODAY - dt.timedelta(60):%Y%m%d} "
                      "AND notice-type IN (cn-standard cn-social cn-desg pin-only) SORT BY publication-date DESC",
             "fields": ["publication-number", "publication-date", "notice-title", "notice-type", "buyer-name", "buyer-country",
                        "buyer-city", "deadline-receipt-request", "main-classification-proc", "description-lot"],
@@ -501,9 +541,9 @@ def worldbank():
                        r.get("contact_organization") or r.get("project_name"), r.get("project_ctry_name"), "Rest of world",
                        r.get("notice_type"), deadline=day(r.get("submission_deadline_date")), summary=r.get("project_name"), fields=f)
 
-SKILLS = {"Building Architecture": "Architecture", "Architecture": "Architecture", "Home Design": "Architecture",
-          "Building Design": "Architecture", "Interior Design": "Interiors", "Landscape Design": "Landscape & urban",
-          "Urban Design": "Landscape & urban", "Signage Design": "Signage & exhibits", "Exhibition Design": "Signage & exhibits"}
+SKILLS = {"Building Architecture": ARCH, "Architecture": ARCH, "Home Design": ARCH, "Building Design": ARCH, "Interior Design": INSIDE,
+          "Landscape Design": URBAN, "Urban Design": URBAN, "Urban Planning": URBAN, "Sign Design": SIGNS, "Signage Design": SIGNS,
+          "Exhibition Design": EXHIBIT}      # art skills are left out: they are mostly private pictures
 BRAND_SKILLS = {"Branding", "Rebranding", "Brand Management", "Brand Marketing", "Brand Strategy", "Corporate Identity", "Brand Identity"}
 def freelancer():
     base = "https://www.freelancer.com/api/projects/0.1/"
@@ -519,23 +559,25 @@ def freelancer():
             f = list(dict.fromkeys(SKILLS[t] for t in tags if t in SKILLS))
             space = re.search(r"\b(house|home|villa|building|room|kitchen|bath|office|floor ?plan|apartment|flat|garden|landscape|"
                               r"interior|exterior|facade|architect\w*|renovation|restaurant|shop|store|caf[eé]|hotel|clinic|permit|"
-                              r"ADU|garage|site plan|signage|wayfinding|booth|exhibition|duplex|bungalow|residen\w+)\b", title + " " + body, re.I)
+                              r"ADU|garage|site plan|signage|wayfinding|mural|sculpture|booth|exhibition|duplex|bungalow|residen\w+)\b", title + " " + body, re.I)
             digital = re.search(r"\b(AI|app|software|platform|website|web|dashboard|SaaS|video|documentary|logo|PCB|API|automation|game)\b", title, re.I)
             branding = re.search(r"\bbrand(ing| strateg\w+| identity| guidelines| refresh| positioning| development)\b|\brebrand", title, re.I)
             if branding and re.search(r"social media|tik ?tok|twitter|instagram|ghost ?writ|promotion|influencer|personal brand|video", title, re.I): continue
-            if branding: f = list(dict.fromkeys((f if space else []) + [BRAND]))      # logo-only jobs are left out: there are hundreds
+            if branding: f = list(dict.fromkeys((f if space else []) + ([d for d in disciplines(title) if d in (BRANDING, STRATEGY)] or [BRANDING])))      # logo-only jobs are left out: there are hundreds
             if not (branding or space and f and not digital) or p.get("nonpublic") or p.get("deleted") or p["id"] in seen: continue
             seen.add(p["id"])
             t0 = dt.datetime.fromtimestamp(p["time_submitted"], dt.timezone.utc)
             b, c = p.get("budget") or {}, p["currency"]["code"]
             lo, hi = b.get("minimum"), b.get("maximum")
             budget = f"{c} {lo:,.0f}" + (f"–{hi:,.0f}" if hi else "+") if lo else ""
+            rate = p["currency"].get("exchange_rate") or 0
+            usd = round(lo * rate) if lo and p.get("type") != "hourly" else None      # the least it may pay; hourly jobs give no total
             if budget and p.get("type") == "hourly": budget += " / hr"
             country = ((p.get("location") or {}).get("country") or {}).get("name") or ""
             region = {"United States": "United States", "Canada": "Canada", "United Kingdom": "United Kingdom"}.get(country, "Rest of world" if country else "Remote / not stated")
             yield item("freelancer", p["id"], title, "https://www.freelancer.com/projects/" + p["seo_url"], "Private client",
                        country, region, "Private project", "private", t0.date().isoformat(),
-                       (t0 + dt.timedelta(p.get("bidperiod") or 7)).date().isoformat(), body, budget, f)
+                       (t0 + dt.timedelta(p.get("bidperiod") or 7)).date().isoformat(), body, budget, f, usd)
 
 def feed(source, url, skip):
     for i in ET.fromstring(fetch(url)).iter("item"):
@@ -546,8 +588,11 @@ def feed(source, url, skip):
         full = body + " " + text(i.findtext("{http://purl.org/rss/1.0/modules/content/}encoded"))
         posted = email.utils.parsedate_to_datetime(i.findtext("pubDate")).date().isoformat()
         f = disciplines(title + " " + body)
+        if not f and re.search(r"interior|lounge", body, re.I): f = [INSIDE]
+        if not f and re.search(r"museum|pavilion|building|house|housing|architects?\b|extension|cabin|tower|school", title + " " + body, re.I): f = [ARCH]
+        if not f: continue      # fits none of the site's categories
         yield item(source, link, title, link, "", "", "International", "Competition", "competition", posted,
-                   prose_deadline(full), re.sub(r"The post .* appeared first on.*", "", body), fields=f or ["Other design"])
+                   prose_deadline(full), re.sub(r"The post .* appeared first on.*", "", body), fields=f)
 
 def comps():  yield from feed("comps", "https://competitions.archi/feed/", re.compile(r"^results|\bresults$", re.I))
 def dezeen(): yield from feed("dezeen", "https://www.dezeen.com/competitions/feed/", re.compile(r"giveaway|^win |thesis", re.I))
@@ -580,12 +625,18 @@ def is_open(x):
 def run(name):
     t = time.time()
     try:
-        rows = list({x["id"]: x for x in SOURCES[name][2]() if x["title"] and is_open(x)}.values())
+        rows = list({x["id"]: x for x in SOURCES[name][2]() if x["title"] and is_open(x) and pays(x)}.values())
         return name, rows, "ok", "", time.time() - t
     except LookupError as e:
         return (name, [], "off", str(e), 0) if type(e) is LookupError else (name, None, "failed", repr(e), time.time() - t)
     except Exception as e:
         return name, None, "failed", str(e)[:200], time.time() - t
+
+def save(out):
+    for x in out["items"]: geography.locate(x)
+    tmp = OUT.with_suffix(".tmp")
+    tmp.write_text("window.LISTINGS=" + json.dumps(out, ensure_ascii=False).replace("</", "<\\/") + ";\n")
+    tmp.replace(OUT)
 
 def main():
     want = sys.argv[1:] or list(SOURCES)
@@ -593,6 +644,7 @@ def main():
     if set(want) - set(SOURCES): sys.exit("Unknown source. Choose from: " + ", ".join(SOURCES))
     old = {"items": [], "sources": []}
     if OUT.exists(): old = json.loads(OUT.read_text().split("=", 1)[1].rstrip(";\n"))
+    old["items"] = [x for x in map(resort, old["items"]) if x["fields"] and pays(x)]
     before = {s["id"]: s for s in old["sources"]}
     items, status = [], {}
     with cf.ThreadPoolExecutor(8) as ex:
@@ -617,12 +669,14 @@ def main():
         k = (squash(x["title"]), x["deadline"], x["region"])
         if len(k[0]) < 24: k += (x["org"].lower(),)
         if k not in seen: seen.add(k); unique.append(x)
-    out = {"updated": NOW.isoformat(timespec="minutes"), "items": unique, "sources": [
+    out = {"updated": NOW.isoformat(timespec="seconds"), "items": unique, "sources": [
         dict(id=k, name=v[0], url=v[1], count=sum(x["source"] == k for x in unique),
              **status.get(k, {f: before.get(k, {}).get(f) for f in ("state", "note", "checked")})) for k, v in SOURCES.items()]}
-    tmp = OUT.with_suffix(".tmp")
-    tmp.write_text("window.LISTINGS=" + json.dumps(out, ensure_ascii=False).replace("</", "<\\/") + ";\n")
-    tmp.replace(OUT)
+    save(out)
+    ids = {x["id"] for x in unique}
+    notices = OUT.parent.parent / "notices.json"
+    kept = json.loads(notices.read_text()) if notices.exists() else {}
+    notices.write_text(json.dumps({k: v for k, v in {**kept, **DETAIL}.items() if k in ids and v}, ensure_ascii=False))
     print(f"{len(unique)} open listings written")
     if all(s["state"] == "failed" for s in status.values()): sys.exit(1)
 

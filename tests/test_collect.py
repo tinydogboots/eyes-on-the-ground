@@ -1,20 +1,22 @@
+import json
 import datetime as dt, sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import collect as c, own_pages
+import headlines as h
 
 class Matching(unittest.TestCase):
     def test_design_work_is_kept(self):
-        for title, want in {"New Behchoko School Schematic Design": "Architecture", "Downtown Wayfinding Program": "Signage & exhibits",
-                            "Lobby interior design services": "Interiors", "Design-Build Services for Academic Space": "Architecture", "Riverfront Park Master Plan": "Landscape & urban",
-                            "Brooklyn Bridge Park 334 Furman Exhibition RFP": "Signage & exhibits"}.items():
+        for title, want in {"New Behchoko School Schematic Design": "Architecture", "Downtown Wayfinding Program": c.WAYS,
+                            "Lobby interior design services": "Interiors", "Design-Build Services for Academic Space": "Architecture", "Riverfront Park Master Plan": c.MASTER,
+                            "Brooklyn Bridge Park 334 Furman Exhibition RFP": c.EXHIBIT}.items():
             self.assertIn(want, c.disciplines(title), title)
     def test_lookalikes_are_dropped(self):
         for title in ("Selection of Solution Architect", "TBIPS - I.11. Technology Architects", "Enterprise Architecture Tool",
                       "Lunar Surface Logistics Architecture Study", "Citywide Landscaping Services", "General Plumbing Services", "Provision of Naval Architecture Services", "RFP - Storm Drain System Master Plan", "Design-Build Traffic Signal Upgrade", "Design-Build Chiller Replacement - Boise Airport", "Proliferated Warfighter Space Architecture"):
             self.assertEqual(c.disciplines(title), [], title)
     def test_cpv(self):
-        self.assertEqual(c.disciplines("x", "", ["71420000"]), ["Landscape & urban"])
+        self.assertEqual(c.disciplines("x", "", ["71420000"]), [c.URBAN])
         self.assertEqual(c.disciplines("x", "", ["45231400"]), [])
 
 class OwnPages(unittest.TestCase):
@@ -33,7 +35,7 @@ class OwnPages(unittest.TestCase):
         self.assertEqual(self.read(page), [("27-095 - Design Services for White Street Elementary School", "2027-01-13")])
     def test_other_kinds_of_design(self):
         for t in ("Website Design Services for the Housing Authority", "Design Services for School HVAC Replacement", "Graphic Design Services for the Library"): self.assertEqual(c.disciplines(t), [], t)
-        self.assertIn("Landscape & urban", c.disciplines("Park Master Plan Design Services"))
+        self.assertIn(c.MASTER, c.disciplines("Park Master Plan Design Services"))
         for t in ("Designer Services for Town Hall", "Fire Station Design Services", "Architectural Design Services for Elevator Lobby"): self.assertIn("Architecture", c.disciplines(t), t)
     def test_not_opportunities(self):
         self.assertEqual(self.read('<a href="b">Architectural Review Board</a> Meeting January 8, 2027'), [])
@@ -49,11 +51,80 @@ class Feeds(unittest.TestCase):
 
 class Branding(unittest.TestCase):
     def test_yes(self):
-        for t in ("City Branding and Marketing Services", "RFP: Brand Strategy and Visual Identity", "Downtown Rebranding", "Brand Architecture and Positioning", "Logo Redesign for Transit Agency"):
-            self.assertEqual(c.disciplines(t), [c.BRAND], t)
-        self.assertEqual(c.disciplines("Wayfinding Signage and City Branding"), ["Signage & exhibits", c.BRAND])
+        for t, want in {"City Branding and Marketing Services": [c.BRANDING], "Downtown Rebranding": [c.BRANDING], "Logo Redesign for Transit Agency": [c.BRANDING],
+                        "Brand Architecture and Positioning": [c.STRATEGY], "RFP: Brand Strategy and Visual Identity": [c.STRATEGY, c.BRANDING]}.items():
+            self.assertEqual(c.disciplines(t), want, t)
+        self.assertEqual(c.disciplines("Wayfinding Signage and City Branding"), [c.WAYS, c.SIGNS, c.BRANDING])
     def test_no(self):
         for t in ("Brand Name or Equal Laptops", "Cattle Branding Equipment", "Branding Irons", "Name Brand Tires", "Identity Management Software"): self.assertEqual(c.disciplines(t), [], t)
+
+class Categories(unittest.TestCase):
+    def test_public_art(self):
+        for t in ("Public Art Commission for City Hall Plaza", "Call for Artists: Downtown Mural", "Brownsville Gateway U.S. Land Port of Entry Art in Architecture", "Kunst am Bau Grundschule Nord"):
+            self.assertEqual(c.disciplines(t)[:1], [c.ART], t)
+        for t in ("State of the Art Laboratory Equipment", "Martial Arts Instruction", "Artist Relations Software"): self.assertEqual(c.disciplines(t), [], t)
+    def test_pairs_are_told_apart(self):
+        for title, want in {"Campus Master Plan": [c.MASTER], "Comprehensive Plan Update": [c.URBAN], "Airfield Signage Improvements": [c.SIGNS], "Trail Wayfinding": [c.WAYS],
+                            "Museum Exhibit Design": [c.EXHIBIT], "Environmental Graphics for Library": [c.GRAPHICS]}.items(): self.assertEqual(c.disciplines(title), want, title)
+    def test_card_color(self):
+        self.assertEqual(c.in_order("ADU Design and Permitting", [c.INSIDE, c.ARCH])[0], c.ARCH)
+        self.assertEqual(c.in_order("Library Interior Design and Architecture", [c.ARCH, c.INSIDE])[0], c.INSIDE)
+        self.assertEqual(c.disciplines("Landscape Architect Services"), [c.URBAN])
+    def test_old_listings(self):
+        self.assertEqual(c.resort(dict(title="Port of Entry Art in Architecture", summary="", fields=["Architecture"]))["fields"], [c.ART])
+        x = dict(title="Town Plan", summary="", fields=["Landscape & urban"]); self.assertEqual(c.resort(x)["fields"], [c.URBAN])
+        self.assertEqual(c.resort(dict(title="Odd", summary="", fields=["Other design"]))["fields"], [])
+
+class Text(unittest.TestCase):
+    def test_mend(self):
+        self.assertEqual(c.text("Medical Center â€“ Supply"), "Medical Center – Supply"); self.assertEqual(c.text("Café São João"), "Café São João")
+
+class Page(unittest.TestCase):
+    def test_every_source_has_a_group(self):
+        page = (c.OUT.parent / "index.html").read_text(); kinds = page[page.index("const KINDS="):].split("\n")[0]
+        for s in json.loads(c.OUT.read_text().split("=", 1)[1].rstrip(";\n"))["sources"]: self.assertRegex(kinds, r"\b%s\b" % s["id"])
+
+class Places(unittest.TestCase):
+    def test_locate(self):
+        def at(source="sam", region="United States", place="", org="", title="", where=None):
+            x = c.geography.locate(dict(source=source, region=region, place=place, org=org, title=title, where=where)); return x["state"], x["country"], x["continent"]
+        us = "United States"
+        self.assertEqual(at(place="Great Falls, MT"), ("Montana", us, None)); self.assertEqual(at(place="DC"), ("Washington DC", us, None))
+        self.assertEqual(at("cities", org="Waynesboro, GA"), ("Georgia", us, None)); self.assertEqual(at("boards", place="Oregon"), ("Oregon", us, None))
+        self.assertEqual(at(title="VA Medical Center - Canandaigua, NY Design-Build"), ("New York", us, None)); self.assertEqual(at(title="IDIQ for A-E Services"), (None, us, None))
+        self.assertEqual(at(place="Caracas, VE-M"), (None, "Venezuela", "South America")); self.assertEqual(at(place="Thessaloniki", title="Consulate Rehabilitation, Thessaloniki, Greece"), (None, "Greece", "Europe"))
+        self.assertEqual(at("ted", "Europe", "Lunel, France"), (None, "France", "Europe")); self.assertEqual(at("worldbank", "Rest of world", "Egypt, Arab Republic of"), (None, "Egypt", "Africa"))
+        self.assertEqual(at("canada", "Canada", "Ottawa, Ontario"), (None, "Canada", "North America")); self.assertEqual(at("comps", "International", title="Library in Portugal"), (None, None, None))
+        self.assertEqual(at(title="Waste Services for the New England District"), (None, us, None)); self.assertEqual(at(title="Design-Build Baden-Wurttemberg Rheinland"), (None, "Germany", "Europe"))
+        self.assertEqual(at("freelancer", "Remote / not stated", title="Villa Design Kuwait"), (None, "Kuwait", "Asia")); self.assertEqual(at("freelancer", "Remote / not stated", title="Home Wiring"), (None, None, None))
+
+class Pay(unittest.TestCase):
+    def test_minimum(self):
+        for source, usd, want in (("freelancer", 30, False), ("freelancer", 2999, False), ("freelancer", 3000, True), ("freelancer", None, False),
+                                  ("cities", None, True), ("uk_fts", 1250, False), ("uk_fts", 350000, True)):
+            self.assertEqual(c.pays(dict(source=source, usd=usd)), want, (source, usd))
+        self.assertFalse(c.pays(dict(source="freelancer")))      # kept from before the minimum
+    def test_dollars(self):
+        self.assertEqual(c.dollars({"amount": 1000, "currency": "GBP"}), 1250); self.assertIsNone(c.dollars({"amount": 5, "currency": "XYZ"})); self.assertIsNone(c.dollars(None))
+
+class Answers(unittest.TestCase):
+    words = "Notice: RFQ 27-014 ELEM SCH ADDN | Client: Dover | Place: Dover, New Hampshire"
+    def test_good(self):
+        for l in ("An addition to their elementary school", "An architect", "Design guidelines for their downtown", "Plan review for their school"): self.assertIsNone(h.problem(l, self.words), l)
+    def test_bad(self):
+        for l in ("UNCLEAR", "", "Design a school addition", "Renovate their town hall", "A project", "A school in Boston", "A school with 40 classrooms", "An RFQ for a school"): self.assertIsNotNone(h.problem(l, self.words), l)
+    def test_true_to_the_notice(self):
+        self.assertIsNotNone(h.problem("A medical center", "Notice: Design-Build compliance, medical center Nashville"))
+        self.assertIsNotNone(h.problem("Wayfinding for their clinic", "Notice: WAYFINDING Maintenance Service | Client: clinic"))
+        self.assertIsNotNone(h.problem("A riverfront trail", "Notice: Construction Inspection Services for Trail | Client: x"))
+    def test_oversee(self):
+        self.assertIsNotNone(h.problem("Someone to oversee their civic center", "Notice: Civic Center Interior Architectural Review | Client: x"))
+        self.assertIsNone(h.problem("Someone to oversee their new trail", "Notice: Construction Inspection Services for Trail | Client: x"))
+        self.assertIsNotNone(h.problem("A Design/Build submission for their campus", "Notice: Design/Build campus | Client: x"))
+    def test_place(self):
+        self.assertEqual(h.trust_place("Dover, New Hampshire", self.words), "Dover, New Hampshire")
+        self.assertIsNone(h.trust_place("Boston, Massachusetts", self.words)); self.assertIsNone(h.trust_place("", self.words))
+    def test_state(self): self.assertEqual(h.spell("Dover, NH"), "Dover, New Hampshire")
 
 class Outages(unittest.TestCase):
     def test_silent_board_keeps_its_listings(self):

@@ -10,7 +10,7 @@ concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 100
     environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
@@ -18,21 +18,51 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/configure-pages@v5
         id: pages
-      - name: Start from the listings already online
-        run: curl -fsSL "${{ steps.pages.outputs.base_url }}/listings.js" -o site/listings.js || rm -f site/listings.js
+      - name: Start from the listings and headlines already online
+        run: |
+          for f in listings.js headlines.json
+          do curl -fsSL "${{ steps.pages.outputs.base_url }}/$f?${{ github.run_id }}" -o "site/$f" || rm -f "site/$f"
+          done
+      - uses: actions/cache@v4      # the longer text of each notice, for the headline writer
+        with: { path: notices.json, key: "notices-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: notices- }
       - name: Collect
         run: |
           if [ "${{ github.event_name }}" = schedule ] && [ -s site/listings.js ] && [ $((10#$(date -u +%H) % 6)) -ne 0 ]
           then python3 collect.py hourly
           else python3 collect.py
           fi
+      - name: Put known headlines on the listings
+        run: python3 headlines.py 0
+
+      # The listings go online first; new headlines follow a few minutes later.
       - uses: actions/upload-pages-artifact@v3
-        with: { path: site }
+        with: { path: site, name: listings }
       - uses: actions/deploy-pages@v4
         id: deploy
+        with: { artifact_name: listings }
         continue-on-error: true
       - name: Wait before trying again          # GitHub sometimes cannot find the upload straight away
         if: steps.deploy.outcome == 'failure'
         run: sleep 45
       - uses: actions/deploy-pages@v4
         if: steps.deploy.outcome == 'failure'
+        with: { artifact_name: listings }
+
+      - uses: actions/cache@v4
+        with: { path: ~/writer/*.g*, key: writer-qwen3.5-4b-b13588 }
+      - name: Write new headlines
+        id: write
+        run: |
+          ./start_writer.sh
+          python3 headlines.py 45
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site, name: headlines }
+      - uses: actions/deploy-pages@v4
+        id: again
+        with: { artifact_name: headlines }
+        continue-on-error: true
+      - if: steps.again.outcome == 'failure'
+        run: sleep 45
+      - uses: actions/deploy-pages@v4
+        if: steps.again.outcome == 'failure'
+        with: { artifact_name: headlines }
