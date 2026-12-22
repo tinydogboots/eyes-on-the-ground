@@ -47,6 +47,14 @@ class Feeds(unittest.TestCase):
         got = list(c.feed_rows(c.FEEDS[0], rows))
         self.assertEqual([(x["title"], x["deadline"], x["posted"], x["label"]) for x in got], [("Library Architectural Services", "2027-02-24", "2026-12-01", "RFP")])
 
+class Branding(unittest.TestCase):
+    def test_yes(self):
+        for t in ("City Branding and Marketing Services", "RFP: Brand Strategy and Visual Identity", "Downtown Rebranding", "Brand Architecture and Positioning", "Logo Redesign for Transit Agency"):
+            self.assertEqual(c.disciplines(t), [c.BRAND], t)
+        self.assertEqual(c.disciplines("Wayfinding Signage and City Branding"), ["Signage & exhibits", c.BRAND])
+    def test_no(self):
+        for t in ("Brand Name or Equal Laptops", "Cattle Branding Equipment", "Branding Irons", "Name Brand Tires", "Identity Management Software"): self.assertEqual(c.disciplines(t), [], t)
+
 class Outages(unittest.TestCase):
     def test_silent_board_keeps_its_listings(self):
         row = lambda host, due: {"source": "boards", "org": "Town", "url": f"https://{host}/bso/x?docId=1", "deadline": due}

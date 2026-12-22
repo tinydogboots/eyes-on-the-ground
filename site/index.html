@@ -80,12 +80,12 @@ take();
 const IDS=["q","field","region","source","due","sort"];let kind="",onlySaved=false,shown=40,saved;
 try{saved=new Set(JSON.parse(localStorage.saved||"[]"))}catch{saved=new Set()}
 const uniq=k=>[...new Set(items.flatMap(x=>x[k]))].sort(),fill=(id,all,v,n=x=>x)=>$(id).innerHTML=`<option value="">${all}</option>`+v.map(x=>`<option value="${esc(x)}">${esc(n(x))}</option>`).join("");
-function menus(){const keep=["field","region","source"].map(k=>[k,$(k).value]);fill("field","All disciplines",uniq("fields"));fill("region","Worldwide",uniq("region").sort((a,b)=>(b==="United States")-(a==="United States")),x=>x==="United States"?"US + international competitions":x==="International"?"International competitions":x);fill("source","All sources",uniq("source"),x=>names[x]);keep.forEach(([k,v])=>$(k).value=v)}
+function menus(){const keep=["field","region","source"].map(k=>[k,$(k).value]);fill("field","All disciplines",uniq("fields"));fill("region","Worldwide",uniq("region").sort((a,b)=>(b==="United States")-(a==="United States")),x=>x==="United States"?"US + open internationally":x==="International"?"International competitions":x);fill("source","All sources",uniq("source"),x=>names[x]);keep.forEach(([k,v])=>$(k).value=v)}
 menus();
 const url=new URLSearchParams(location.hash.slice(1));IDS.forEach(i=>{if(url.get(i))$(i).value=url.get(i)});kind=url.get("kind")||"";
 const HOME="United States";$("region").value=url.get("region")==="all"?"":url.get("region")||HOME;
 function matches(){const v=Object.fromEntries(IDS.map(i=>[i,$(i).value])),w=v.q.toLowerCase().split(/\s+/).filter(Boolean);
- return items.filter(x=>w.every(t=>x.hay.includes(t))&&(!v.field||x.fields.includes(v.field))&&(!v.region||x.region===v.region||(v.region===HOME&&x.region==="International"))&&(!v.source||x.source===v.source)&&(!onlySaved||saved.has(x.id))&&
+ return items.filter(x=>w.every(t=>x.hay.includes(t))&&(!v.field||x.fields.includes(v.field))&&(!v.region||x.region===v.region||(v.region===HOME&&(x.region==="International"||x.region==="Remote / not stated"&&x.fields.includes("Branding & brand strategy"))))&&(!v.source||x.source===v.source)&&(!onlySaved||saved.has(x.id))&&
  (!v.due||(v.due==="none"?x.left===null:x.left!==null&&(v.due==="later"?x.left>30:x.left<=+v.due))))}
 function row(x){const n=x.left,due=n===null?`<strong class="none">See notice</strong>no date given`:`<strong>${n||"Today"}</strong>${n?(n===1?"day left":"days left")+"<br>":""}${nice(x.deadline)}`;
  return `<li><div class="due ${n!==null&&n<=7?"soon":""}">${due}</div><div><h2><a href="${esc(/^https?:/.test(x.url)?x.url:"#")}" target="_blank" rel="noopener">${esc(x.title)}</a></h2><p class="org">${esc([x.org,x.place].filter(Boolean).join(", "))}</p>${x.summary?`<p class="sum">${esc(x.summary)}</p>`:""}</div>

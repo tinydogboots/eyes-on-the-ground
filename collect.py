@@ -85,17 +85,20 @@ def prose_deadline(s):
 # ---------- is it design work? ----------
 NOT_DESIGN = re.compile(r"(graphic|web|website|instructional|curriculum|learning|benefits?) design|(naval|space|warfighter|training infrastructure|digital|solutions?|software|enterprise|data|cloud|systems?|security|IT|network|technical|technology|information|business|logistics|platform|application) architect\w*|landfill|design[- ]build (of|for)?.{0,20}(sewer|pipeline)", re.I)
 PLACE = r"(building|facilit(y|ies)|schools?|library|(city|town|village) hall|(fire|police) station|(community|senior|recreation|civic|visitor) cent(er|re)|museum|hospital|courthouse|housing|gymnasium|headquarters|academy)"
+BRAND = "Branding & brand strategy"
 TITLE = {
-    "Architecture": r"\barchitect(s|ural|ure)?\b|\bA ?[/&] ?E\b|building design|design[- ]build|feasibility stud(y|ies).{0,40}(building|facility|centre|center|museum|library|school)|(building|facility|museum|library|school|housing|hospital).{0,40}(design services|feasibility study|master ?plan)|(schematic|concept) design|\bdesigner services|\bdesign (and engineering )?(services|consultant|team)\b.{0,60}\b" + PLACE + r"\b|\b" + PLACE + r"\b.{0,60}\bdesign(er)? services",
+    "Architecture": r"(?<!brand )\barchitect(s|ural|ure)?\b|\bA ?[/&] ?E\b|building design|design[- ]build|feasibility stud(y|ies).{0,40}(building|facility|centre|center|museum|library|school)|(building|facility|museum|library|school|housing|hospital).{0,40}(design services|feasibility study|master ?plan)|(schematic|concept) design|\bdesigner services|\bdesign (and engineering )?(services|consultant|team)\b.{0,60}\b" + PLACE + r"\b|\b" + PLACE + r"\b.{0,60}\bdesign(er)? services",
     "Interiors": r"interior (design|architect|fit)|space planning|\bFF&E\b|workplace design",
     "Landscape & urban": r"landscape (architect|design)|urban design|master ?plan|streetscape|public realm|(park|plaza|playground|waterfront).{0,30}design|comprehensive plan|urban planning|town planning",
     "Signage & exhibits": r"wayfinding|way-finding|signage|environmental graphic|exhibit(ion)?s? design|exhibition stand|exhibition RFP|interpretive (design|plan)",
+    BRAND: r"(?<!cattle )(?<!livestock )\bbranding\b(?! irons?)|\bre-?brand(ing)?\b|\bbrand[- ](strateg\w+|identity|development|design|guidelines|refresh|positioning|architecture|audit|creation|research|agency|standards|campaign|management)\b|\b(city|town|county|community|destination|place|corporate|municipal|downtown|tourism) brand\b(?! name)|\b(visual|corporate|brand) identity\b|\blogo (design|development|redesign)",
 }
 BODY = {
     "Architecture": r"architectural (and|&) engineering|architectural (design|services|consult)|architect[- ]led|registered architect|licensed architect|architecture firm",
     "Interiors": r"interior design(er)? (services|firm|consult)",
     "Landscape & urban": r"landscape architect|urban design (services|firm|consult)",
     "Signage & exhibits": r"wayfinding|environmental graphic design|exhibition design",
+    BRAND: r"\bbrand (strategy|identity|development)\b|\bbranding (services|firm|agency|consult\w*|strategy|campaign)|\brebranding\b",
 }
 TITLE = {k: re.compile(v, re.I) for k, v in TITLE.items()}
 BODY = {k: re.compile(v, re.I) for k, v in BODY.items()}
@@ -459,7 +462,7 @@ def ted():
     page = 1
     while page <= 12:
         d = fetch_json("https://api.ted.europa.eu/v3/notices/search", body={
-            "query": f"classification-cpv IN ({codes}) AND publication-date>={TODAY - dt.timedelta(60):%Y%m%d} "
+            "query": f"(classification-cpv IN ({codes}) OR notice-title IN (branding rebranding \"brand strategy\" \"brand identity\" \"visual identity\")) AND publication-date>={TODAY - dt.timedelta(60):%Y%m%d} "
                      "AND notice-type IN (cn-standard cn-social cn-desg pin-only) SORT BY publication-date DESC",
             "fields": ["publication-number", "publication-date", "notice-title", "notice-type", "buyer-name", "buyer-country",
                        "buyer-city", "deadline-receipt-request", "main-classification-proc", "description-lot"],
@@ -486,7 +489,7 @@ def ted():
 
 def worldbank():
     seen = set()
-    for q in ("architectural design", "architect", "urban design", "landscape design", "building design supervision"):
+    for q in ("architectural design", "architect", "urban design", "landscape design", "building design supervision", "branding", "brand strategy"):
         d = fetch_json("https://search.worldbank.org/api/v2/procnotices", {
             "format": "json", "rows": 100, "qterm": q, "srt": "submission_deadline_date", "order": "desc"})
         for r in d.get("procnotices", []):
@@ -501,22 +504,28 @@ def worldbank():
 SKILLS = {"Building Architecture": "Architecture", "Architecture": "Architecture", "Home Design": "Architecture",
           "Building Design": "Architecture", "Interior Design": "Interiors", "Landscape Design": "Landscape & urban",
           "Urban Design": "Landscape & urban", "Signage Design": "Signage & exhibits", "Exhibition Design": "Signage & exhibits"}
+BRAND_SKILLS = {"Branding", "Rebranding", "Brand Management", "Brand Marketing", "Brand Strategy", "Corporate Identity", "Brand Identity"}
 def freelancer():
     base = "https://www.freelancer.com/api/projects/0.1/"
-    ids = [j["id"] for j in fetch_json(base + "jobs/")["result"] if j["name"] in SKILLS]
+    jobs, seen = fetch_json(base + "jobs/")["result"], set()
+    ids, brand = ([j["id"] for j in jobs if j["name"] in names] for names in (SKILLS, BRAND_SKILLS))
     if not ids: raise RuntimeError("no matching skill categories")
-    for offset in range(0, 500, 100):
+    for ids, offset in [(ids, n) for n in range(0, 500, 100)] + [(brand, n) for n in range(0, 300, 100) if brand]:
         d = fetch_json(base + "projects/active/", {"jobs[]": ids, "limit": 100, "offset": offset, "full_description": "true",
                                                    "job_details": "true", "location_details": "true"})["result"]
         for p in d["projects"]:
-            title, body = p["title"], p.get("description") or p.get("preview_description") or ""
+            title, body = re.sub(r"\s*-- ?\d+$", "", p["title"]), p.get("description") or p.get("preview_description") or ""
             tags = [j["name"] for j in p.get("jobs") or []]
             f = list(dict.fromkeys(SKILLS[t] for t in tags if t in SKILLS))
             space = re.search(r"\b(house|home|villa|building|room|kitchen|bath|office|floor ?plan|apartment|flat|garden|landscape|"
                               r"interior|exterior|facade|architect\w*|renovation|restaurant|shop|store|caf[eé]|hotel|clinic|permit|"
                               r"ADU|garage|site plan|signage|wayfinding|booth|exhibition|duplex|bungalow|residen\w+)\b", title + " " + body, re.I)
             digital = re.search(r"\b(AI|app|software|platform|website|web|dashboard|SaaS|video|documentary|logo|PCB|API|automation|game)\b", title, re.I)
-            if not space or digital or p.get("nonpublic") or p.get("deleted"): continue
+            branding = re.search(r"\bbrand(ing| strateg\w+| identity| guidelines| refresh| positioning| development)\b|\brebrand", title, re.I)
+            if branding and re.search(r"social media|tik ?tok|twitter|instagram|ghost ?writ|promotion|influencer|personal brand|video", title, re.I): continue
+            if branding: f = list(dict.fromkeys((f if space else []) + [BRAND]))      # logo-only jobs are left out: there are hundreds
+            if not (branding or space and f and not digital) or p.get("nonpublic") or p.get("deleted") or p["id"] in seen: continue
+            seen.add(p["id"])
             t0 = dt.datetime.fromtimestamp(p["time_submitted"], dt.timezone.utc)
             b, c = p.get("budget") or {}, p["currency"]["code"]
             lo, hi = b.get("minimum"), b.get("maximum")
@@ -527,7 +536,6 @@ def freelancer():
             yield item("freelancer", p["id"], title, "https://www.freelancer.com/projects/" + p["seo_url"], "Private client",
                        country, region, "Private project", "private", t0.date().isoformat(),
                        (t0 + dt.timedelta(p.get("bidperiod") or 7)).date().isoformat(), body, budget, f)
-        if len(d["projects"]) < 100: break
 
 def feed(source, url, skip):
     for i in ET.fromstring(fetch(url)).iter("item"):

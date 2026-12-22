@@ -1,6 +1,6 @@
 # Eyes on the Ground
 
-Gathers open architecture and design opportunities from other websites into one searchable page: calls for proposals, RFIs, private projects and competitions. Every listing links to its original notice.
+Gathers open architecture, design and branding opportunities from other websites into one searchable page: calls for proposals, RFIs, private projects and competitions. Every listing links to its original notice.
 
 ## How it stays current
 - **Every hour**, GitHub runs `collect.py hourly` and republishes the site. Every sixth hour it also reads SAM.gov, the state boards and all US city and county bid pages.
