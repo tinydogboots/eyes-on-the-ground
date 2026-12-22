@@ -3,7 +3,7 @@
 A website that asks what clients are looking for, and lets the listings answer. It gathers open architecture, design and branding opportunities from other websites into one searchable page: calls for proposals, RFIs, private projects and competitions. Every listing links to its original notice.
 
 ## How it stays current
-- **Every hour**, GitHub runs `collect.py hourly` and republishes the site. Every sixth hour it also reads SAM.gov, the state boards and all US city and county bid pages.
+- **Up to three times an hour**, GitHub runs `collect.py hourly` and republishes the site. GitHub often skips runs, so expect gaps of an hour or more. SAM.gov, the state boards and all US city and county bid pages are read again once six hours have passed.
 - **Every month**, `find_cities.py` rescans about 19,400 US city and county websites for new or moved bid pages.
 - Each listing gets a plain English headline, written by a small open language model (Qwen3.5-4B) that runs on GitHub during the update. New listings show their official title until their headline is ready.
 - An open page looks for new listings every five minutes. Closed listings drop off by themselves.

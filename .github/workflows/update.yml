@@ -1,7 +1,7 @@
 name: Update listings
 on:
   schedule:
-    - cron: "23 * * * *"      # hourly; every sixth hour also reads state boards and all US cities
+    - cron: "7,27,47 * * * *"      # GitHub skips many of these, so ask often; collect.py decides when the large sources are due
   push:
     branches: [main]
   workflow_dispatch:
@@ -27,7 +27,7 @@ jobs:
         with: { path: notices.json, key: "notices-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: notices- }
       - name: Collect
         run: |
-          if [ "${{ github.event_name }}" = schedule ] && [ -s site/listings.js ] && [ $((10#$(date -u +%H) % 6)) -ne 0 ]
+          if [ "${{ github.event_name }}" = schedule ] && [ -s site/listings.js ]
           then python3 collect.py hourly
           else python3 collect.py
           fi

@@ -98,6 +98,11 @@ class Places(unittest.TestCase):
         self.assertEqual(at(title="Waste Services for the New England District"), (None, us, None)); self.assertEqual(at(title="Design-Build Baden-Wurttemberg Rheinland"), (None, "Germany", "Europe"))
         self.assertEqual(at("freelancer", "Remote / not stated", title="Villa Design Kuwait"), (None, "Kuwait", "Asia")); self.assertEqual(at("freelancer", "Remote / not stated", title="Home Wiring"), (None, None, None))
 
+class Timing(unittest.TestCase):
+    def test_full_due(self):
+        ago = lambda h: [dict(id="sam", checked=(c.NOW - c.dt.timedelta(hours=h)).isoformat(timespec="minutes")), dict(id="nyc", checked=c.NOW.isoformat()), dict(id="boards", checked=None)]
+        self.assertFalse(c.full_due(ago(2))); self.assertTrue(c.full_due(ago(7))); self.assertTrue(c.full_due([]))
+
 class Pay(unittest.TestCase):
     def test_minimum(self):
         for source, usd, want in (("freelancer", 30, False), ("freelancer", 2999, False), ("freelancer", 3000, True), ("freelancer", None, False),

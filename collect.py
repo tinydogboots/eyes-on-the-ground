@@ -638,12 +638,18 @@ def save(out):
     tmp.write_text("window.LISTINGS=" + json.dumps(out, ensure_ascii=False).replace("</", "<\\/") + ";\n")
     tmp.replace(OUT)
 
+SLOW = ("sam", "cities", "city_pages", "boards")      # large, and they change slowly
+def full_due(sources):
+    """True when the large sources were last read more than five and a half hours ago. GitHub skips many hourly runs, so the clock alone cannot decide."""
+    read = [s["checked"] for s in sources if s["id"] in SLOW and s.get("checked")]
+    return not read or NOW - dt.datetime.fromisoformat(max(read)) > dt.timedelta(hours=5.5)
+
 def main():
     want = sys.argv[1:] or list(SOURCES)
-    if want == ["hourly"]: want = [s for s in SOURCES if s not in ("sam", "cities", "city_pages", "boards")]    # these change slowly and are large
-    if set(want) - set(SOURCES): sys.exit("Unknown source. Choose from: " + ", ".join(SOURCES))
     old = {"items": [], "sources": []}
     if OUT.exists(): old = json.loads(OUT.read_text().split("=", 1)[1].rstrip(";\n"))
+    if want == ["hourly"]: want = [s for s in SOURCES if s not in SLOW or full_due(old["sources"])]
+    if set(want) - set(SOURCES): sys.exit("Unknown source. Choose from: " + ", ".join(SOURCES))
     old["items"] = [x for x in map(resort, old["items"]) if x["fields"] and pays(x)]
     before = {s["id"]: s for s in old["sources"]}
     items, status = [], {}
