@@ -319,7 +319,7 @@ def boards():
             try: return list(board(h))
             except Exception as e:
                 if again: time.sleep(5); continue
-                print(f"           {BOARDS[h]} board failed: {type(e).__name__}; keeping its earlier listings"); SILENT.add(h)
+                print(f"           {BOARDS[h]} board failed: {type(e).__name__} {str(e)[:80]}; keeping its earlier listings"); SILENT.add(h)
     with cf.ThreadPoolExecutor(8) as ex: got = list(ex.map(one, BOARDS))
     if all(g is None for g in got): raise RuntimeError("no state board answered")
     for g in got: yield from g or []
