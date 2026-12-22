@@ -40,6 +40,13 @@ class OwnPages(unittest.TestCase):
         self.assertEqual(self.read('<a href="a.pdf">RFQ Library Architect</a> Due: January 8, 2025'), [])
         self.assertEqual(self.read('<nav><a href="p">Master Plan</a></nav><p>Bids due 1/8/2027</p>'), [])
 
+class Feeds(unittest.TestCase):
+    def test_rows(self):
+        rows = [{"description": "Library Architectural\n Services", "type": "RFP", "number": "12", "issuancedate": "2026-12-01T00:00:00.000", "closingdate": "2027-02-24T00:00:00.000"},
+                {"description": "Motor Oils", "type": "IFB", "number": "13", "closingdate": "2027-02-24T00:00:00.000"}]
+        got = list(c.feed_rows(c.FEEDS[0], rows))
+        self.assertEqual([(x["title"], x["deadline"], x["posted"], x["label"]) for x in got], [("Library Architectural Services", "2027-02-24", "2026-12-01", "RFP")])
+
 class Outages(unittest.TestCase):
     def test_silent_board_keeps_its_listings(self):
         row = lambda host, due: {"source": "boards", "org": "Town", "url": f"https://{host}/bso/x?docId=1", "deadline": due}

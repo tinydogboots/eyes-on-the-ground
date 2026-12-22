@@ -324,6 +324,35 @@ def boards():
     if all(g is None for g in got): raise RuntimeError("no state board answered")
     for g in got: yield from g or []
 
+# Data that governments publish for others to reuse, some from places whose own websites turn automated readers away.
+FEEDS = [
+    # website, dataset, place, which rows are open, title, type, deadline, posted, number, link for readers
+    ("data.montgomerycountymd.gov", "eeq6-nnwe", "Montgomery County, MD", "status = 'Active' AND closingdate >= '{today}'",
+     "description", "type", "closingdate", "issuancedate", "number", "https://www.montgomerycountymd.gov/office-procurement/solicitations-contracts"),
+    ("citydata.mesaaz.gov", "dfcn-ivuc", "Mesa, AZ", "contract_status = 'Published' AND creation_date >= '{recent}'",
+     "contract_description", "type", None, "creation_date", "contract_no", "https://citydata.mesaaz.gov/d/dfcn-ivuc"),
+    ("data.brla.gov", "u9zk-8nix", "Baton Rouge, LA", "bid_date >= '{today}'",
+     "description", None, "bid_date", None, "unique_id", "https://data.brla.gov/d/u9zk-8nix"),
+]
+def feed_rows(feed, rows):
+    host, _, place, _, title, kind, due, posted, number, link = feed
+    for r in rows:
+        name = " ".join(r.get(title, "").split())
+        f = disciplines(name)
+        if f:
+            yield item("feeds", f"{host}-{r.get(number) or re.sub('[^a-z0-9]+', '-', name.lower())[:60]}", name, link, place, "", "United States",
+                       r.get(kind) or "Bid", posted=(r.get(posted) or "")[:10] or None, deadline=(r.get(due) or "")[:10] or None,
+                       summary=f"Solicitation {r[number]}" if r.get(number) else "", fields=f)
+
+def feeds():
+    failed = 0
+    for feed in FEEDS:
+        where = feed[3].format(today=TODAY, recent=TODAY - dt.timedelta(60))
+        try: rows = json.loads(fetch(f"https://{feed[0]}/resource/{feed[1]}.json", {"$where": where, "$limit": 1000}))
+        except RuntimeError as e: print(f"           {feed[2]} feed failed: {e}; keeping its earlier listings"); SILENT.add(feed[2]); failed += 1; continue
+        yield from feed_rows(feed, rows)
+    if failed == len(FEEDS): raise RuntimeError("no feed answered")
+
 def georgia():
     """Georgia requires its local governments to post here."""
     web = urllib.request.build_opener(urllib.request.HTTPCookieProcessor())
@@ -522,6 +551,7 @@ SOURCES = {
     "sam": ("SAM.gov (US federal)", "https://sam.gov", sam),
     "cities": ("US cities and counties (CivicPlus)", "https://www.civicplus.com", cities),
     "city_pages": ("US cities and counties (own pages)", "https://www.usa.gov/local-governments", city_pages),
+    "feeds": ("City and county open-data feeds", "https://data.montgomerycountymd.gov", feeds),
     "boards": ("State boards (MA, OR, IL, NJ, NV, AR), Philadelphia", "https://www.commbuys.com", boards),
     "georgia": ("Georgia Procurement Registry", "https://ssl.doas.state.ga.us/gpr/", georgia),
     "dasny": ("DASNY (New York State)", "https://www.dasny.org/opportunities/rfps-bids", dasny),
@@ -563,7 +593,7 @@ def main():
             if rows is None:      # keep the last good copy when a source is down
                 rows = [x for x in old["items"] if x["source"] == name and is_open(x)]
                 checked = before.get(name, {}).get("checked")
-            elif name in ("cities", "city_pages", "boards"):
+            elif name in ("cities", "city_pages", "boards", "feeds"):
                 rows += earlier(name, old["items"])
             items += rows
             status[name] = dict(state=state, note=note, checked=checked)

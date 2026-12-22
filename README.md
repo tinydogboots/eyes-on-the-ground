@@ -14,6 +14,8 @@ Gathers open architecture and design opportunities from other websites into one 
 - `us_places.txt`, `us_big_cities.txt`, `us_sites.txt`: pages and city websites added by hand.
 - `site/index.html`: the website.
 
+To add an official data feed, add a line to `FEEDS` in `collect.py`.
+
 ## Run it yourself
 Needs Python 3.9 or later and nothing else.
 
