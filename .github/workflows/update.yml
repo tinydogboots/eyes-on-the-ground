@@ -1,7 +1,7 @@
 name: Update listings
 on:
   schedule:
-    - cron: "17 * * * *"      # hourly; every sixth hour also reads state boards and all US cities
+    - cron: "23 * * * *"      # hourly; every sixth hour also reads state boards and all US cities
   push:
     branches: [main]
   workflow_dispatch:

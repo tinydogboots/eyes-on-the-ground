@@ -130,8 +130,8 @@ GENERIC = re.compile(r"(an? )?(on-call )?(architects?|engineers?|planners?|desig
 PLAIN = {collect.ARCH: "An architect", collect.INSIDE: "An interior designer", collect.URBAN: "A planner", collect.MASTER: "A planner", collect.SIGNS: "A sign system", collect.WAYS: "A wayfinding system",
     collect.BRANDING: "A brand identity", collect.STRATEGY: "A brand strategy", collect.ART: "An artwork", collect.EXHIBIT: "An exhibition", collect.GRAPHICS: "Environmental graphics"}
 def plain(x):
-    """What is certain when the notice gives no safe answer. A competition keeps its own name."""
-    if x["kind"] == "competition": return None
+    """What is certain when the notice gives no safe answer. An open competition keeps its own name."""
+    if x["source"] in ("comps", "dezeen"): return None
     if re.search(r"design[-/ ]build", x["title"], re.I): return "A design-build team"
     return PLAIN.get(x["fields"][0], "An architect")
 
@@ -168,7 +168,7 @@ def main():
     stop = time.time() + 60 * float(sys.argv[1] if len(sys.argv) > 1 else 20)
     data = json.loads(collect.OUT.read_text().split("=", 1)[1].rstrip(";\n"))
     kept = json.loads(KEPT.read_text()) if KEPT.exists() else {}
-    kept = {k: v for k, v in kept.items() if v[0].startswith(VERSION + ":")}
+    kept = {k: v for k, v in kept.items() if v[0].startswith(VERSION + ":") and (v[1] or k.startswith(("comps:", "dezeen:")))}
     more = json.loads(NOTICES.read_text()) if NOTICES.exists() else {}
     here = {x["id"] for x in data["items"]}
     front = lambda x: x["region"] in ("United States", "International") or x["region"] == "Remote / not stated" and any(f.startswith("Brand") for f in x["fields"])
