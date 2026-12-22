@@ -14,7 +14,7 @@ import own_pages
 
 OUT = Path(__file__).resolve().parent / "site" / "listings.js"
 NOW = dt.datetime.now(dt.timezone.utc)
-TODAY = NOW.date()
+TODAY = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=8)).date()      # US West Coast day, so a listing stays up through its last day
 UA = "Mozilla/5.0 (compatible; design-opportunity-index/0.1)"
 
 
@@ -551,7 +551,7 @@ def run(name):
 
 def main():
     want = sys.argv[1:] or list(SOURCES)
-    if want == ["hourly"]: want = [s for s in SOURCES if s not in ("sam", "cities", "city_pages")]    # these change slowly and are large
+    if want == ["hourly"]: want = [s for s in SOURCES if s not in ("sam", "cities", "city_pages", "boards")]    # these change slowly and are large
     if set(want) - set(SOURCES): sys.exit("Unknown source. Choose from: " + ", ".join(SOURCES))
     old = {"items": [], "sources": []}
     if OUT.exists(): old = json.loads(OUT.read_text().split("=", 1)[1].rstrip(";\n"))
